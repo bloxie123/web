@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEXIL — Script & Media Hub</title>
+  <style>
+    :root {
+      --bg: #08080f;
+      --bg-glow: rgba(139, 92, 246, 0.16);
+      --surface: #12121e;
+      --surface-2: #19192a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(168, 85, 247, 0.55);
+      --text: #f4f4f8;
+      --muted: #9898b0;
+      --accent: #8b5cf6;
+      --accent-2: #a855f7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -10%, var(--bg-glow), transparent 55%),
+        radial-gradient(circle at 100% 60%, rgba(99, 102, 241, 0.08), transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .key-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .key-pill:active { transform: scale(0.96); }
+
+    .key-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
+    }
+
+    .key-pill.unlocked .key-dot {
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* Social Bar */
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+      border-color: var(--border-active);
+    }
+
+    /* Search */
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px; /* Tránh tự zoom trên iOS */
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--border-active); }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    }
+
+    /* List & Cards */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .card-thumb {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      background: var(--surface-2);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      background: rgba(10, 10, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .badge.key { background: rgba(139, 92, 246, 0.85); border-color: transparent; }
+    .badge.free { background: rgba(34, 197, 94, 0.8); border-color: transparent; }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-ver {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      height: 42px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      flex: 0 0 auto;
+      padding: 0 14px;
+    }
+
+    .btn-locked {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #d8b4fe;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 10, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #141422;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title { font-size: 16px; font-weight: 700; }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .modal-input:focus { border-color: var(--border-active); }
+
+    .modal-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .code-box {
+      width: 100%;
+      max-height: 220px;
+      overflow: auto;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #c4b5fd;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f1f33;
+      border: 1px solid var(--border-active);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon" id="brandLogo">N</div>
+      <div>
+        <div class="brand-title" id="brandName">NEXIL HUB</div>
+        <div class="brand-sub" id="brandSub">Script & Media Portal</div>
+      </div>
+    </div>
+    <button class="key-pill" id="keyStatusBtn">
+      <span class="key-dot"></span>
+      <span id="keyStatusText">Chưa có Key</span>
+    </button>
+  </header>
+
+  <!-- Socials -->
+  <div class="socials" id="socialBar"></div>
+
+  <!-- Search -->
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </svg>
+    <input type="text" id="searchInput" class="search-input" placeholder="Tìm script, media, tên game..." />
+  </div>
+
+  <!-- Categories -->
+  <div class="categories" id="categoryBar"></div>
+
+  <!-- Items -->
+  <main class="list" id="itemList"></main>
+</div>
+
+<!-- Modal Lấy / Nhập Key -->
+<div class="modal-overlay" id="keyModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Xác thực Key truy cập</div>
+      <button class="close-btn" onclick="closeModal('keyModal')">&times;</button>
+    </div>
+    <p class="modal-note" id="keyModalInfo">
+      Vượt link rút gọn để nhận Key mở khóa toàn bộ Script & Media VIP trong 24 giờ.
+    </p>
+    <input type="text" id="keyInput" class="modal-input" placeholder="Nhập Key vào đây..." />
+    <div class="stack">
+      <button class="btn btn-primary" id="verifyKeyBtn">Xác nhận Key</button>
+      <button class="btn btn-locked" id="getKeyBtn">Vượt link lấy Key</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Xem Trước Script / Ảnh -->
+<div class="modal-overlay" id="previewModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="previewTitle">Xem trước</div>
+      <button class="close-btn" onclick="closeModal('previewModal')">&times;</button>
+    </div>
+    <div id="previewContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* =========================================================
+     1. KHU VỰC CẤU HÌNH — SỬA LINK, KEY, SCRIPT TẠI ĐÂY
+     ========================================================= */
+  const CONFIG = {
+    brandName: "NEXIL HUB",
+    brandSub: "Script & Media Portal",
+    brandLogoLetter: "N",
+
+    // Link cộng đồng
+    socials: [
+      { name: "Telegram", url: "https://t.me/your_channel" },
+      { name: "TikTok", url: "https://tiktok.com/@your_channel" },
+      { name: "Discord", url: "https://discord.gg/your_server" }
+    ],
+
+    // Hệ thống Key & Vượt link (Ontops hoặc link rút gọn bất kỳ)
+    keySystem: {
+      expireHours: 24,
+      validKeys: ["NEXIL-2026", "VIP-FREE"], // Danh sách key tĩnh (hoặc dùng key động bên dưới)
+      // Điền link rút gọn dẫn tới trang trả key (hoặc trang này kèm ?unlock=NEXIL-2026)
+      shortLinkUrl: "https://ontops.link/your-short-link",
+      // Bật true nếu muốn tự gọi API Ontops tạo link mới mỗi lần bấm
+      useOntopsApi: false,
+      ontopsApiToken: "DAN_API_TOKEN_CUA_BAN_VAO_DAY"
+    },
+
+    // Danh mục lọc
+    categories: ["Tất cả", "Script", "Media", "Config"],
+
+    // Danh sách Script & Media
+    items: [
+      {
+        id: 1,
+        title: "Blox Fruits Auto Farm V4",
+        category: "Script",
+        version: "v2.4",
+        requireKey: false,
+        desc: "Tự động farm level, săn boss, auto raid mượt không giật lag trên điện thoại.",
+        thumb: createPlaceholderThumb("BLOX FRUITS", "#6d28d9", "#1e1b4b"),
+        script: `loadstring(game:HttpGet("https://raw.githubusercontent.com/example/bf/main/script.lua"))()`
+      },
+      {
+        id: 2,
+        title: "Universal ESP & Aimbot Hub",
+        category: "Script",
+        version: "VIP",
+        requireKey: true,
+        desc: "Hỗ trợ đa game FPS, hiển thị khung nhân vật, đường ngắm mượt và menu kéo thả gọn.",
+        thumb: createPlaceholderThumb("UNIVERSAL HUB", "#9333ea", "#17172b"),
+        script: `loadstring(game:HttpGet("https://raw.githubusercontent.com/example/universal/main/hub.lua"))()`
+      },
+      {
+        id: 3,
+        title: "Pack Shader Cartoon Fix Lag",
+        category: "Media",
+        version: "12MB",
+        requireKey: false,
+        desc: "Gói đồ họa hoạt hình tối ưu FPS cho máy cấu hình thấp, kèm ảnh xem trước trực tiếp.",
+        thumb: createPlaceholderThumb("SHADER PACK", "#4f46e5", "#0f172a"),
+        downloadUrl: "https://example.com/download/shader-pack.zip"
+      },
+      {
+        id: 4,
+        title: "Config Sensitivity Pro Mobile",
+        category: "Config",
+        version: "v1.8",
+        requireKey: true,
+        desc: "Bộ thông số độ nhạy chuẩn màn hình cảm ứng, kéo tâm ổn định và dễ tùy chỉnh.",
+        thumb: createPlaceholderThumb("PRO CONFIG", "#7c3aed", "#181826"),
+        script: `{"dpi": 480, "general": 96, "red_dot": 92, "scope_2x": 85, "smooth_mode": true}`
+      }
+    ]
+  };
+
+  /* =========================================================
+     2. LOGIC HỆ THỐNG (KHÔNG CẦN SỬA NẾU KHÔNG ĐỔI TÍNH NĂNG)
+     ========================================================= */
+  let currentCategory = "Tất cả";
+  let searchQuery = "";
+  const KEY_STORAGE = "nexil_key_expire";
+
+  // Tạo ảnh nền SVG mặc định để không bị lỗi ảnh khi mở offline
+  function createPlaceholderThumb(label, color1, color2) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${color1}"/>
+          <stop offset="100%" stop-color="${color2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="300" fill="url(#g)"/>
+      <circle cx="520" cy="40" r="120" fill="rgba(255,255,255,0.06)"/>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+        fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="30" font-weight="800" letter-spacing="3">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  function isKeyValid() {
+    const exp = Number(localStorage.getItem(KEY_STORAGE) || 0);
+    return Date.now() < exp;
+  }
+
+  function unlockKey() {
+    const exp = Date.now() + CONFIG.keySystem.expireHours * 3600 * 1000;
+    localStorage.setItem(KEY_STORAGE, String(exp));
+    updateKeyUI();
+    renderItems();
+  }
+
+  function checkAutoUnlockFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const keyParam = params.get("unlock");
+    if (keyParam && CONFIG.keySystem.validKeys.includes(keyParam.trim())) {
+      unlockKey();
+      showToast("Đã tự động mở khóa Key!");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }
+
+  function updateKeyUI() {
+    const pill = document.getElementById("keyStatusBtn");
+    const text = document.getElementById("keyStatusText");
+    if (isKeyValid()) {
+      const msLeft = Number(localStorage.getItem(KEY_STORAGE)) - Date.now();
+      const hrs = Math.max(1, Math.ceil(msLeft / 3600000));
+      pill.classList.add("unlocked");
+      text.textContent = `Đã mở (${hrs}h)`;
+    } else {
+      pill.classList.remove("unlocked");
+      text.textContent = "Lấy Key";
+    }
+  }
+
+  function renderHeaderAndSocials() {
+    document.getElementById("brandName").textContent = CONFIG.brandName;
+    document.getElementById("brandSub").textContent = CONFIG.brandSub;
+    document.getElementById("brandLogo").textContent = CONFIG.brandLogoLetter;
+
+    const bar = document.getElementById("socialBar");
+    bar.innerHTML = CONFIG.socials.map(s => `
+      <a class="social-btn" href="${s.url}" target="_blank" rel="noopener">${s.name}</a>
+    `).join("");
+  }
+
+  function renderCategories() {
+    const bar = document.getElementById("categoryBar");
+    bar.innerHTML = CONFIG.categories.map(cat => `
+      <button class="cat-btn ${cat === currentCategory ? "active" : ""}" onclick="selectCategory('${cat}')">${cat}</button>
+    `).join("");
+  }
+
+  function selectCategory(cat) {
+    currentCategory = cat;
+    renderCategories();
+    renderItems();
+  }
+
+  function renderItems() {
+    const list = document.getElementById("itemList");
+    const unlocked = isKeyValid();
+    const q = searchQuery.trim().toLowerCase();
+
+    const filtered = CONFIG.items.filter(item => {
+      const matchCat = currentCategory === "Tất cả" || item.category === currentCategory;
+      const matchText = !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+
+    if (!filtered.length) {
+      list.innerHTML = `<div class="empty">Không tìm thấy mục nào khớp với "${searchQuery}".</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(item => {
+      const locked = item.requireKey && !unlocked;
+      const isMedia = item.category === "Media" && item.downloadUrl;
+
+      let primaryBtn = "";
+      if (locked) {
+        primaryBtn = `<button class="btn btn-locked" onclick="openModal('keyModal')">🔒 Mở khóa bằng Key</button>`;
+      } else if (isMedia) {
+        primaryBtn = `<button class="btn btn-primary" onclick="openDownload(${item.id})">Tải Media</button>`;
+      } else {
+        primaryBtn = `<button class="btn btn-primary" onclick="copyScript(${item.id})">Copy Script</button>`;
+      }
+
+      return `
+        <article class="card">
+          <div class="card-thumb" onclick="previewItem(${item.id})">
+            <img src="${item.thumb}" alt="${item.title}" loading="lazy" />
+            <div class="badges">
+              <span class="badge">${item.category}</span>
+              <span class="badge ${item.requireKey ? "key" : "free"}">${item.requireKey ? "KEY" : "FREE"}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h2 class="card-title">${item.title}</h2>
+              <span class="card-ver">${item.version}</span>
+            </div>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-actions">
+              ${primaryBtn}
+              <button class="btn btn-secondary" onclick="previewItem(${item.id})">Xem</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => showToast("Đã copy vào bộ nhớ tạm!"));
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("Đã copy vào bộ nhớ tạm!");
+    }
+  }
+
+  function copyScript(id) {
+    const item = CONFIG.items.find(i => i.id === id);
+    if (!item || !item.script) return;
+    copyText(item.script);
+  }
+
+  function openDownload(id) {
+    const item = CONFIG.items.find(i => i.id === id);
+    if (!item || !item.downloadUrl) return;
+    window.open(item.downloadUrl, "_blank");
+  }
+
+  function previewItem(id) {
+    const item = CONFIG.items.find(i => i.id === id);
+    if (!item) return;
+    const locked = item.requireKey && !isKeyValid();
+
+    document.getElementById("previewTitle").textContent = item.title;
+    const box = document.getElementById("previewContent");
+
+    if (item.category === "Media") {
+      box.innerHTML = `
+        <img class="preview-img" src="${item.thumb}" alt="${item.title}" />
+        ${locked
+          ? `<button class="btn btn-locked" style="width:100%" onclick="closeModal('previewModal');openModal('keyModal')">🔒 Nhập Key để tải</button>`
+          : `<button class="btn btn-primary" style="width:100%" onclick="openDownload(${item.id})">Mở link tải</button>`}
+      `;
+    } else {
+      box.innerHTML = locked
+        ? `<p class="modal-note">Script này yêu cầu Key để xem code và sao chép.</p>
+           <button class="btn btn-primary" style="width:100%" onclick="closeModal('previewModal');openModal('keyModal')">Lấy Key ngay</button>`
+        : `<div class="code-box">${escapeHtml(item.script || "")}</div>
+           <button class="btn btn-primary" style="width:100%" onclick="copyScript(${item.id})">Copy Script</button>`;
+    }
+
+    openModal("previewModal");
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add("open");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  // Xác thực Key
+  document.getElementById("verifyKeyBtn").addEventListener("click", () => {
+    const val = document.getElementById("keyInput").value.trim();
+    if (!val) return showToast("Vui lòng nhập Key!");
+    if (CONFIG.keySystem.validKeys.includes(val)) {
+      unlockKey();
+      closeModal("keyModal");
+      document.getElementById("keyInput").value = "";
+      showToast("Mở khóa thành công!");
+    } else {
+      showToast("Key không hợp lệ hoặc đã hết hạn.");
+    }
+  });
+
+  // Nút vượt link lấy Key (hỗ trợ cả link tĩnh lẫn API Ontops)
+  document.getElementById("getKeyBtn").addEventListener("click", async () => {
+    const ks = CONFIG.keySystem;
+    if (ks.useOntopsApi && ks.ontopsApiToken) {
+      showToast("Đang tạo link vượt...");
+      try {
+        const target = `${window.location.origin}${window.location.pathname}?unlock=${encodeURIComponent(ks.validKeys[0])}`;
+        const apiUrl = `https://ontops.link/api?api=${encodeURIComponent(ks.ontopsApiToken)}&url=${encodeURIComponent(target)}`;
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        if (data.shortenedUrl) {
+          window.open(data.shortenedUrl, "_blank");
+          return;
+        }
+      } catch (e) {
+        // Fallback sang link tĩnh nếu bị CORS
+      }
+    }
+    window.open(ks.shortLinkUrl, "_blank");
+  });
+
+  // Mở modal Key từ thanh trên cùng
+  document.getElementById("keyStatusBtn").addEventListener("click", () => {
+    if (isKeyValid()) {
+      showToast("Key của bạn đang hoạt động!");
+    } else {
+      openModal("keyModal");
+    }
+  });
+
+  // Tìm kiếm tức thì
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderItems();
+  });
+
+  // Đóng modal khi chạm nền tối
+  document.querySelectorAll(".modal-overlay").forEach(overlay => {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) overlay.classList.remove("open");
+    });
+  });
+
+  // Khởi chạy
+  renderHeaderAndSocials();
+  renderCategories();
+  checkAutoUnlockFromUrl();
+  updateKeyUI();
+  renderItems();
+</script>
+
+</body>
+</html>
