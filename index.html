@@ -2,688 +2,817 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NEXIL HUB — Script Portal</title>
-
-  <script>
-    /* =========================================================================
-       PHẦN 1: CHỈNH SỬA WEB Ở ĐÂY (ĐẶT NGAY TRÊN CÙNG CHO DỄ TÌM)
-       ========================================================================= */
-    const CAI_DAT_WEB = {
-      // 1. LOGO & TÊN WEB (GÓC TRÊN TRÁI)
-      tenWeb: "NEXIL HUB",            // <-- Đổi tên web của bạn
-      moTaNho: "Roblox Script Hub",   // <-- Đổi dòng chữ nhỏ dưới tên web
-      anhLogo: "",                    // <-- THAY LOGO: điền tên file ảnh úp trên GitHub (vd: "logo.png") hoặc link ảnh ("https://..."). Để trống "" sẽ hiện chữ bên dưới
-      chuLogoMacDinh: "N",            // <-- Chữ hiển thị trong ô logo khi chưa gắn ảnh
-
-      // 2. LINK MẠNG XÃ HỘI (THAY LINK CỦA BẠN VÀO ĐÂY)
-      mangXaHoi: [
-        { ten: "Telegram", link: "https://t.me/your_channel" },
-        { ten: "TikTok",   link: "https://tiktok.com/@your_channel" },
-        { ten: "Discord",  link: "https://discord.gg/your_server" }
-      ],
-
-      // 3. DANH MỤC GAME
-      danhMucGame: [
-        "Tất cả",
-        "Blox Fruit",
-        "Steal an Egg",
-        "Anime Pixel Legends"
-      ],
-
-      // 4. DANH SÁCH BANNER & LINK SCRIPT
-      // - anhBanner: Điền tên file ảnh úp chung thư mục GitHub (vd: "bloxfruit.jpg") hoặc link ảnh ("https://..."). Để trống "" sẽ tự hiện ảnh tím vũ trụ mặc định.
-      // - script:
-      //     + Nếu dán LINK bắt đầu bằng "https://..." -> Bấm "Lấy Script" sẽ MỞ THẲNG LINK ĐÓ (dùng cho link vượt, Pastebin, Linkvertise...).
-      //     + Nếu dán CODE (vd: loadstring(...)) -> Bấm "Lấy Script" sẽ TỰ ĐỘNG COPY CODE.
-      danhSachScript: [
-        {
-          id: 1,
-          game: "Blox Fruit",               // <-- Phải ghi giống tên ở mục danhMucGame phía trên
-          tenScript: "Redz Hub Auto Farm",  // <-- Tên script hiển thị dưới ảnh banner
-          anhBanner: "",                    // <-- THAY ẢNH BANNER: vd "bloxfruit.jpg" hoặc "https://..."
-          script: `loadstring(game:HttpGet("https://raw.githubusercontent.com/example/bloxfruit/main/script.lua"))()` // <-- THAY CODE HOẶC LINK SCRIPT
-        },
-        {
-          id: 2,
-          game: "Steal an Egg",
-          tenScript: "Steal An Egg Auto Collect",
-          anhBanner: "",                    // <-- THAY ẢNH BANNER: vd "stealanegg.jpg" hoặc "https://..."
-          script: "https://link-lay-script-cua-ban.com/steal-an-egg" // <-- Ví dụ gắn link mở trực tiếp
-        },
-        {
-          id: 3,
-          game: "Anime Pixel Legends",
-          tenScript: "Anime Pixel Auto Dungeon",
-          anhBanner: "",                    // <-- THAY ẢNH BANNER: vd "animepixel.jpg" hoặc "https://..."
-          script: `loadstring(game:HttpGet("https://raw.githubusercontent.com/example/animepixel/main/script.lua"))()`
-        }
-        // Muốn thêm script mới: copy từ dấu { đến dấu } ở trên, dán xuống đây và đổi id thành 4, 5, 6...
-      ]
-    };
-  </script>
-
-  <!-- =========================================================================
-       PHẦN 2: MÀU SẮC & GIAO DIỆN CHỦ ĐỀ VŨ TRỤ TÍM
-       ========================================================================= -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script & Media Vault</title>
   <style>
     :root {
-      --bg: #070412;
-      --surface: rgba(18, 12, 34, 0.78);
-      --border: rgba(168, 85, 247, 0.25);
-      --border-active: rgba(192, 132, 252, 0.78);
-      --text: #f5f3ff;
-      --muted: #a89ec9;
-      --purple-1: #7c3aed;
-      --purple-2: #a855f7;
-      --purple-3: #c084fc;
-      --radius: 16px;
+      --bg: #080810;
+      --bg-grad: radial-gradient(circle at 20% 0%, #1c1238 0%, #080810 55%);
+      --card: rgba(20, 20, 36, 0.78);
+      --card-hover: rgba(30, 28, 54, 0.92);
+      --border: rgba(139, 92, 246, 0.24);
+      --accent: #8b5cf6;
+      --accent-2: #06b6d4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 44px;
     }
 
-    /* Nền Canvas hiệu ứng vũ trụ */
-    #spaceCanvas {
+    /* Hiệu ứng tuyết rơi */
+    #snow-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
       pointer-events: none;
+      z-index: 10;
     }
 
-    .app {
+    .container {
       position: relative;
       z-index: 2;
-      width: 100%;
-      max-width: 480px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 24px;
+      padding: 18px 14px 60px;
     }
 
-    /* Header: Logo & Tên web */
+    /* Header */
     .header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 220px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 300px;
+      background: rgba(10, 10, 20, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      outline: none;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6d28d9);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(139, 92, 246, 0.18);
+    }
+
+    /* Thanh thư mục (Folders) */
+    .folder-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+
+    .folder-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .folder-tab {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .folder-tab.active,
+    .folder-tab:hover {
+      color: #fff;
+      border-color: var(--accent);
+      background: rgba(139, 92, 246, 0.2);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.2);
+    }
+
+    .folder-count {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    /* Lưới hiển thị Card */
+    .grid {
       display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(216, 180, 254, 0.45);
-      box-shadow: 0 0 22px rgba(139, 92, 246, 0.5);
-      flex-shrink: 0;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
     }
 
-    .brand-icon img {
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #121220;
+      cursor: pointer;
+    }
+
+    .thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      transition: transform 0.35s ease;
     }
 
-    .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
+    .card:hover .thumb-wrap img {
+      transform: scale(1.05);
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(8, 8, 16, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      color: #e9d5ff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      text-transform: uppercase;
     }
 
-    /* Nút mạng xã hội */
-    .socials {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+    .preview-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
     }
 
-    .social-btn {
+    .card-body {
+      padding: 14px;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Modal Xem Trước */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 10, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 10px 8px;
-      border-radius: 12px;
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: 0.2s;
+      padding: 14px;
     }
 
-    .social-btn:active {
-      transform: scale(0.96);
-      border-color: var(--border-active);
-      box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
-    }
-
-    /* Ô tìm kiếm */
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 12px 14px 12px 42px;
-      border-radius: 14px;
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 16px;
-      outline: none;
-      transition: 0.2s;
-    }
-
-    .search-input::placeholder { color: var(--muted); }
-    .search-input:focus {
-      border-color: var(--border-active);
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
-    }
-
-    /* Danh mục game */
-    .categories {
+    .modal-overlay.open {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
     }
-    .categories::-webkit-scrollbar { display: none; }
 
-    .cat-btn {
-      flex-shrink: 0;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #121222;
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
       color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 1.4rem;
       cursor: pointer;
-      transition: 0.2s;
+      padding: 0 6px;
     }
 
-    .cat-btn.active {
-      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
-      border-color: rgba(233, 213, 255, 0.35);
+    .close-btn:hover {
       color: #fff;
-      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.5);
     }
 
-    /* Danh sách thẻ Script */
-    .list {
+    .modal-content {
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
+    .modal-img-box {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 8px 28px rgba(4, 2, 14, 0.6);
+      background: #080810;
+      cursor: zoom-in;
     }
 
-    .card-thumb {
-      position: relative;
+    .modal-img-box img {
       width: 100%;
-      height: 165px;
-      background: #120926;
-      overflow: hidden;
-    }
-
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-height: 360px;
+      object-fit: contain;
       display: block;
     }
 
-    .badge-game {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      backdrop-filter: blur(8px);
-      background: rgba(12, 7, 28, 0.72);
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      color: #f3e8ff;
-    }
-
-    .card-body {
-      padding: 13px 14px 14px;
-    }
-
-    .script-name {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .btn-get {
-      width: 100%;
-      height: 43px;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
-      box-shadow: 0 4px 18px rgba(139, 92, 246, 0.42);
-      cursor: pointer;
-      transition: 0.18s;
-    }
-
-    .btn-get:active {
-      transform: scale(0.97);
-      filter: brightness(1.1);
-    }
-
-    .empty {
-      text-align: center;
-      padding: 40px 16px;
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
       color: var(--muted);
-      font-size: 14px;
     }
 
-    /* Thông báo đã copy */
+    .code-box {
+      background: #07070e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #c4b5fd;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 220px;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Fullscreen Zoom Ảnh */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 95vh;
+      border-radius: 10px;
+    }
+
+    /* Thông báo Toast */
     .toast {
       position: fixed;
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(24, 14, 48, 0.95);
-      border: 1px solid var(--border-active);
+      background: var(--accent);
       color: #fff;
       padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
+      border-radius: 99px;
+      font-size: 0.86rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: 0.25s;
-      z-index: 200;
-      white-space: nowrap;
-      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.45);
+      z-index: 100;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
   </style>
 </head>
 <body>
 
-  <!-- Nền hiệu ứng vũ trụ -->
-  <canvas id="spaceCanvas"></canvas>
+  <!-- Canvas Tuyết Rơi -->
+  <canvas id="snow-canvas"></canvas>
 
-  <div class="app">
-    <!-- Logo & Tên Web -->
+  <div class="container">
+    <!-- Thanh tiêu đề -->
     <header class="header">
       <div class="brand">
-        <div class="brand-icon" id="brandLogo"></div>
-        <div>
-          <div class="brand-title" id="brandName"></div>
-          <div class="brand-sub" id="brandSub"></div>
-        </div>
+        <span class="brand-dot"></span>
+        <h1>GAMING HUB VAULT</h1>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="search-box" type="text" placeholder="Tìm script, ảnh, thư mục..." />
+        <button id="snowToggle" class="btn btn-ghost" title="Bật/Tắt tuyết rơi">❄ Tuyết: Bật</button>
       </div>
     </header>
 
-    <!-- Link mạng xã hội -->
-    <div class="socials" id="socialBar"></div>
+    <!-- Danh sách Thư Mục -->
+    <nav id="folderBar" class="folder-bar"></nav>
 
-    <!-- Thanh tìm kiếm -->
-    <div class="search-box">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.3-4.3"></path>
-      </svg>
-      <input type="text" id="searchInput" class="search-input" placeholder="Tìm tên script, tên game..." />
-    </div>
-
-    <!-- Thanh chọn mục game -->
-    <div class="categories" id="categoryBar"></div>
-
-    <!-- Danh sách banner & nút Lấy Script -->
-    <main class="list" id="itemList"></main>
+    <!-- Danh sách Card -->
+    <main id="cardGrid" class="grid"></main>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Modal Xem Trước -->
+  <div id="previewModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Xem trước</h2>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-img-box" id="modalImgBox" title="Bấm để phóng to">
+          <img id="modalImg" src="" alt="Preview" />
+        </div>
+        <p id="modalDesc" class="card-desc"></p>
+        <div class="code-header">
+          <span>Script Code</span>
+          <span id="modalFolderTag"></span>
+        </div>
+        <pre class="code-box"><code id="modalCode"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="zoomImgBtn">Phóng to ảnh</button>
+        <button class="btn btn-primary" id="modalCopyBtn">Copy Script</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- =========================================================================
-       PHẦN 3: CODE HIỂN THỊ WEB & XỬ LÝ NÚT LẤY SCRIPT
-       ========================================================================= -->
+  <!-- Phóng to ảnh toàn màn hình -->
+  <div id="lightbox" class="lightbox">
+    <img id="lightboxImg" src="" alt="Full Preview" />
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Đã sao chép script!</div>
+
   <script>
-    let mucDangChon = "Tất cả";
-    let tuKhoaTim = "";
+    /* ============================================================
+       1. CẤU HÌNH THƯ MỤC (Thêm/Sửa thư mục của bạn ở đây)
+       ============================================================ */
+    const FOLDERS = [
+      { id: "all", name: "Tất cả", icon: "◈" },
+      { id: "roblox", name: "Roblox Scripts", icon: "📁" },
+      { id: "mod-pack", name: "Mod & Đồ Họa", icon: "📁" },
+      { id: "ui-gallery", name: "Kho Ảnh / Banner", icon: "🖼️" },
+      { id: "tools", name: "Tiện Ích Khác", icon: "⚡" }
+    ];
 
-    function taoBannerMacDinh(tenGame) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#4c1d95"/>
-            <stop offset="55%" stop-color="#7c3aed"/>
-            <stop offset="100%" stop-color="#13092b"/>
-          </linearGradient>
-        </defs>
-        <rect width="600" height="300" fill="url(#g)"/>
-        <circle cx="510" cy="45" r="120" fill="rgba(216,180,254,0.14)"/>
-        <circle cx="95" cy="255" r="80" fill="rgba(168,85,247,0.16)"/>
-        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-          fill="rgba(255,255,255,0.92)" font-family="sans-serif" font-size="27" font-weight="800" letter-spacing="2">${tenGame.toUpperCase()}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+    /* Ảnh mẫu mặc định dạng SVG (tự hiển thị đẹp ngay cả khi offline).
+       Khi dùng thật, thay image bằng đường dẫn ảnh của bạn, ví dụ: "images/anh1.jpg" hoặc "https://..." */
+    const makeSampleImg = (title, c1, c2) =>
+      `data:image/svg+xml;utf8,` +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+          </linearGradient></defs>
+          <rect width="800" height="450" fill="url(#g)"/>
+          <circle cx="650" cy="110" r="140" fill="rgba(255,255,255,0.08)"/>
+          <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle"
+            fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="bold">${title}</text>
+        </svg>`
+      );
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    /* ============================================================
+       2. DANH SÁCH ẢNH & SCRIPT (Chỉ cần thêm object mới vào đây)
+       ============================================================ */
+    const ITEMS = [
+      {
+        id: 1,
+        folder: "roblox",
+        title: "Auto Farm Hub V2",
+        desc: "Script tối ưu mượt cho máy yếu, hỗ trợ tự động farm và gom quái nhanh.",
+        image: makeSampleImg("AUTO FARM HUB V2", "#4c1d95", "#0f172a"),
+        script: `loadstring(game:HttpGet("https://example.com/scripts/autofarm-v2.lua"))()`
+      },
+      {
+        id: 2,
+        folder: "roblox",
+        title: "ESP & Aim Visual",
+        desc: "Hiển thị khung mục tiêu gọn nhẹ, dễ tùy chỉnh màu sắc neon.",
+        image: makeSampleImg("ESP VISUAL MENU", "#312e81", "#0891b2"),
+        script: `getgenv().ESPColor = Color3.fromRGB(139, 92, 246)\nloadstring(game:HttpGet("https://example.com/scripts/esp.lua"))()`
+      },
+      {
+        id: 3,
+        folder: "mod-pack",
+        title: "Fix Lag Shader Pack",
+        desc: "Gói tối ưu khung hình ổn định 60 FPS, giảm bóng đổ nặng cho mobile.",
+        image: makeSampleImg("FIX LAG SHADER", "#1e1b4b", "#7c3aed"),
+        script: `-- Dán link tải gói mod hoặc lệnh cài đặt tại đây\nhttps://example.com/download/fixlag-pack.zip`
+      },
+      {
+        id: 4,
+        folder: "ui-gallery",
+        title: "Banner Gaming Cosmic",
+        desc: "Ảnh nền tím vũ trụ độ phân giải cao dùng cho trang chủ hoặc avatar kênh.",
+        image: makeSampleImg("COSMIC BANNER HD", "#581c87", "#020617"),
+        script: `<!-- Link ảnh trực tiếp -->\nhttps://example.com/images/cosmic-banner.png`
+      },
+      {
+        id: 5,
+        folder: "tools",
+        title: "Hiệu Ứng Tuyết Rơi Nhúng Web",
+        desc: "Đoạn script canvas nhẹ giúp nhúng tuyết rơi vào bất kỳ trang HTML nào.",
+        image: makeSampleImg("SNOW EFFECT JS", "#0f172a", "#0e7490"),
+        script: `// Bật/tắt tuyết rơi nhanh trên trang\ndocument.getElementById('snowToggle').click();`
+      }
+    ];
 
-    function hienThongBao(noiDung) {
-      const t = document.getElementById("toast");
-      t.textContent = noiDung;
-      t.classList.add("show");
+    /* ============================================================
+       3. LOGIC HIỂN THỊ, LỌC THƯ MỤC & XEM TRƯỚC
+       ============================================================ */
+    let activeFolder = "all";
+    let searchQuery = "";
+    let currentItem = null;
+
+    const folderBar = document.getElementById("folderBar");
+    const cardGrid = document.getElementById("cardGrid");
+    const searchInput = document.getElementById("searchInput");
+    const previewModal = document.getElementById("previewModal");
+    const lightbox = document.getElementById("lightbox");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    function vePhanDau() {
-      document.getElementById("brandName").textContent = CAI_DAT_WEB.tenWeb;
-      document.getElementById("brandSub").textContent = CAI_DAT_WEB.moTaNho;
-
-      const oLogo = document.getElementById("brandLogo");
-      if (CAI_DAT_WEB.anhLogo && CAI_DAT_WEB.anhLogo.trim() !== "") {
-        oLogo.innerHTML = `<img src="${CAI_DAT_WEB.anhLogo}" alt="Logo" onerror="this.parentElement.textContent='${CAI_DAT_WEB.chuLogoMacDinh}'" />`;
-      } else {
-        oLogo.textContent = CAI_DAT_WEB.chuLogoMacDinh;
-      }
-
-      document.getElementById("socialBar").innerHTML = CAI_DAT_WEB.mangXaHoi.map(mxh => `
-        <a class="social-btn" href="${mxh.link}" target="_blank" rel="noopener">${escapeHtml(mxh.ten)}</a>
-      `).join("");
-    }
-
-    function veDanhMuc() {
-      document.getElementById("categoryBar").innerHTML = CAI_DAT_WEB.danhMucGame.map(muc => `
-        <button class="cat-btn ${muc === mucDangChon ? "active" : ""}" onclick="chonDanhMuc('${muc.replace(/'/g, "\\'")}')">${escapeHtml(muc)}</button>
-      `).join("");
-    }
-
-    function chonDanhMuc(muc) {
-      mucDangChon = muc;
-      veDanhMuc();
-      veDanhSach();
-    }
-
-    function veDanhSach() {
-      const khung = document.getElementById("itemList");
-      const q = tuKhoaTim.trim().toLowerCase();
-
-      const ketQua = CAI_DAT_WEB.danhSachScript.filter(item => {
-        const dungMuc = mucDangChon === "Tất cả" || item.game === mucDangChon;
-        const dungTuKhoa = !q ||
-          item.tenScript.toLowerCase().includes(q) ||
-          item.game.toLowerCase().includes(q);
-        return dungMuc && dungTuKhoa;
-      });
-
-      if (!ketQua.length) {
-        khung.innerHTML = `<div class="empty">Không tìm thấy script nào phù hợp.</div>`;
-        return;
-      }
-
-      khung.innerHTML = ketQua.map(item => {
-        const anhMacDinh = taoBannerMacDinh(item.game);
-        const linkAnh = (item.anhBanner && item.anhBanner.trim() !== "") ? item.anhBanner : anhMacDinh;
-
-        return `
-          <article class="card">
-            <div class="card-thumb">
-              <img src="${linkAnh}" alt="${escapeHtml(item.tenScript)}" loading="lazy" onerror="this.onerror=null;this.src='${anhMacDinh}'" />
-              <span class="badge-game">${escapeHtml(item.game)}</span>
-            </div>
-            <div class="card-body">
-              <div class="script-name">${escapeHtml(item.tenScript)}</div>
-              <button class="btn-get" onclick="layScript(${item.id})">Lấy Script</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function layScript(id) {
-      const item = CAI_DAT_WEB.danhSachScript.find(x => x.id === id);
-      if (!item || !item.script) return;
-      const giaTri = item.script.trim();
-
-      // Nếu là link (https://...) thì mở trang, nếu là code thì copy
-      if (/^https?:\/\//i.test(giaTri)) {
-        window.open(giaTri, "_blank", "noopener");
-        return;
-      }
-
+    function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(giaTri).then(() => hienThongBao("Đã copy Script!"));
+        navigator.clipboard.writeText(text).then(() => showToast("Đã copy script!"));
       } else {
         const ta = document.createElement("textarea");
-        ta.value = giaTri;
+        ta.value = text;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
         document.execCommand("copy");
-        ta.remove();
-        hienThongBao("Đã copy Script!");
+        document.body.removeChild(ta);
+        showToast("Đã copy script!");
       }
     }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      tuKhoaTim = e.target.value;
-      veDanhSach();
+    function getFolderName(id) {
+      const f = FOLDERS.find(x => x.id === id);
+      return f ? f.name : id;
+    }
+
+    function renderFolders() {
+      folderBar.innerHTML = "";
+      FOLDERS.forEach(folder => {
+        const count =
+          folder.id === "all"
+            ? ITEMS.length
+            : ITEMS.filter(i => i.folder === folder.id).length;
+
+        const btn = document.createElement("button");
+        btn.className = "folder-tab" + (activeFolder === folder.id ? " active" : "");
+        btn.innerHTML = `<span>${folder.icon} ${folder.name}</span><span class="folder-count">${count}</span>`;
+        btn.onclick = () => {
+          activeFolder = folder.id;
+          renderFolders();
+          renderCards();
+        };
+        folderBar.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = ITEMS.filter(item => {
+        const matchFolder = activeFolder === "all" || item.folder === activeFolder;
+        const matchQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          getFolderName(item.folder).toLowerCase().includes(q);
+        return matchFolder && matchQuery;
+      });
+
+      cardGrid.innerHTML = "";
+
+      if (!filtered.length) {
+        cardGrid.innerHTML = `<div class="empty">Không tìm thấy mục nào trong thư mục này.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb-wrap" data-preview="${item.id}">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            <span class="badge">${getFolderName(item.folder)}</span>
+            <span class="preview-hint">👁 Xem trước</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-actions">
+              <button class="btn btn-ghost" data-preview="${item.id}">Xem trước</button>
+              <button class="btn btn-primary" data-copy="${item.id}">Copy Script</button>
+            </div>
+          </div>
+        `;
+        cardGrid.appendChild(card);
+      });
+
+      cardGrid.querySelectorAll("[data-preview]").forEach(el => {
+        el.onclick = () => openPreview(Number(el.dataset.preview));
+      });
+
+      cardGrid.querySelectorAll("[data-copy]").forEach(el => {
+        el.onclick = () => {
+          const item = ITEMS.find(i => i.id === Number(el.dataset.copy));
+          if (item) copyText(item.script);
+        };
+      });
+    }
+
+    function openPreview(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      currentItem = item;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalImg").src = item.image;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalFolderTag").textContent = "Thư mục: " + getFolderName(item.folder);
+      document.getElementById("modalCode").textContent = item.script;
+      previewModal.classList.add("open");
+    }
+
+    function closePreview() {
+      previewModal.classList.remove("open");
+    }
+
+    document.getElementById("closeModal").onclick = closePreview;
+    previewModal.onclick = e => {
+      if (e.target === previewModal) closePreview();
+    };
+
+    document.getElementById("modalCopyBtn").onclick = () => {
+      if (currentItem) copyText(currentItem.script);
+    };
+
+    const openZoom = () => {
+      if (!currentItem) return;
+      document.getElementById("lightboxImg").src = currentItem.image;
+      lightbox.classList.add("open");
+    };
+
+    document.getElementById("modalImgBox").onclick = openZoom;
+    document.getElementById("zoomImgBtn").onclick = openZoom;
+    lightbox.onclick = () => lightbox.classList.remove("open");
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCards();
     });
 
-    // Khởi chạy nội dung web
-    vePhanDau();
-    veDanhMuc();
-    veDanhSach();
+    /* ============================================================
+       4. HIỆU ỨNG TUYẾT RƠI (CANVAS NHẸ, KHÔNG LAG)
+       ============================================================ */
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let snowActive = true;
+    let flakes = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      resizeCanvas();
+      const count = Math.min(80, Math.floor(window.innerWidth / 14));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.6 + 1,
+        speed: Math.random() * 1.1 + 0.45,
+        drift: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!snowActive) return;
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
+        f.y += f.speed;
+        f.drift += 0.015;
+        f.x += Math.sin(f.drift) * 0.5;
+
+        if (f.y > canvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+        if (f.x > canvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = canvas.width + 5;
+      }
+      ctx.fill();
+      animId = requestAnimationFrame(drawSnow);
+    }
+
+    document.getElementById("snowToggle").onclick = function () {
+      snowActive = !snowActive;
+      this.textContent = snowActive ? "❄ Tuyết: Bật" : "❄ Tuyết: Tắt";
+      if (snowActive) {
+        drawSnow();
+      } else {
+        cancelAnimationFrame(animId);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    };
+
+    window.addEventListener("resize", initSnow);
+
+    // Khởi chạy
+    renderFolders();
+    renderCards();
+    initSnow();
+    drawSnow();
   </script>
-
-  <!-- =========================================================================
-       PHẦN 4 (CUỐI CÙNG): CODE HIỆU ỨNG VŨ TRỤ MÀU TÍM (SAO, TINH VÂN, SAO BĂNG)
-       ========================================================================= -->
-  <script>
-    (function hieuUngVuTruTim() {
-      const canvas = document.getElementById("spaceCanvas");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
-
-      const stars = [];
-      const shootingStars = [];
-      let nextMeteorTime = 0;
-
-      // 3 đám tinh vân tím trôi nhẹ phía sau
-      const nebulas = [
-        { rx: 0.2, ry: 0.18, radius: 260, color: "rgba(139, 92, 246, 0.22)", speed: 0.0004, phase: 0 },
-        { rx: 0.85, ry: 0.52, radius: 280, color: "rgba(168, 85, 247, 0.17)", speed: 0.0003, phase: 2 },
-        { rx: 0.35, ry: 0.88, radius: 240, color: "rgba(99, 102, 241, 0.16)", speed: 0.00035, phase: 4 }
-      ];
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        stars.length = 0;
-        const soSao = Math.min(95, Math.floor((w * h) / 6500));
-        for (let i = 0; i < soSao; i++) {
-          const mau = Math.random();
-          stars.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 0.6 + Math.random() * 1.7,
-            speedY: 0.06 + Math.random() * 0.2,
-            twinkleSpeed: 0.0015 + Math.random() * 0.003,
-            phase: Math.random() * Math.PI * 2,
-            color: mau > 0.45 ? "245, 240, 255" : (mau > 0.2 ? "216, 180, 254" : "167, 139, 250")
-          });
-        }
-      }
-
-      function taoSaoBang() {
-        shootingStars.push({
-          x: Math.random() * w * 0.85 + w * 0.15,
-          y: Math.random() * h * 0.35,
-          len: 75 + Math.random() * 65,
-          speed: 7 + Math.random() * 5,
-          angle: Math.PI * 0.72, // Bay chéo xuống trái
-          alpha: 1
-        });
-      }
-
-      function draw(time) {
-        // Nền vũ trụ tím đậm
-        const bg = ctx.createLinearGradient(0, 0, 0, h);
-        bg.addColorStop(0, "#100626");
-        bg.addColorStop(0.5, "#080416");
-        bg.addColorStop(1, "#05020d");
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
-
-        // Vẽ tinh vân tím phát sáng mềm
-        for (const n of nebulas) {
-          const cx = w * n.rx + Math.sin(time * n.speed + n.phase) * 26;
-          const cy = h * n.ry + Math.cos(time * n.speed + n.phase) * 20;
-          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, n.radius);
-          grad.addColorStop(0, n.color);
-          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(cx, cy, n.radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Vẽ các vì sao lấp lánh trôi nhẹ
-        for (const s of stars) {
-          s.y -= s.speedY;
-          if (s.y < -4) {
-            s.y = h + 4;
-            s.x = Math.random() * w;
-          }
-          const alpha = 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(time * s.twinkleSpeed + s.phase));
-          ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Tạo sao băng tím-trắng định kỳ
-        if (time > nextMeteorTime) {
-          taoSaoBang();
-          nextMeteorTime = time + 2400 + Math.random() * 2600;
-        }
-
-        // Vẽ sao băng
-        for (let i = shootingStars.length - 1; i >= 0; i--) {
-          const m = shootingStars[i];
-          const dx = Math.cos(m.angle) * m.speed;
-          const dy = Math.sin(m.angle) * m.speed;
-          m.x += dx;
-          m.y += dy;
-          m.alpha -= 0.018;
-
-          if (m.alpha <= 0) {
-            shootingStars.splice(i, 1);
-            continue;
-          }
-
-          const tailX = m.x - Math.cos(m.angle) * m.len;
-          const tailY = m.y - Math.sin(m.angle) * m.len;
-          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
-          grad.addColorStop(0.35, `rgba(192, 132, 252, ${m.alpha * 0.8})`);
-          grad.addColorStop(1, "rgba(124, 58, 237, 0)");
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 2;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(tailX, tailY);
-          ctx.stroke();
-        }
-
-        requestAnimationFrame(draw);
-      }
-
-      window.addEventListener("resize", resize);
-      resize();
-      requestAnimationFrame(draw);
-    })();
-  </script>
-
 </body>
 </html>
