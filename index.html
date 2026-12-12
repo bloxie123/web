@@ -7,78 +7,71 @@
 
   <script>
     /* =========================================================================
-       PHẦN 1: KHU VỰC CHỈNH SỬA (THAY LOGO, TÊN, BANNER, LINK SCRIPT TẠI ĐÂY)
+       PHẦN 1: KHU VỰC CHỈNH SỬA (THAY LOGO, BANNER, LINK SCRIPT NGAY TẠI ĐÂY)
        ========================================================================= */
     const CAI_DAT = {
       // 1. LOGO & TÊN ĐẦU TRANG
-      tenTrang: "Bloxie",       // <-- Tên hiển thị ở đầu trang
-      anhLogo: "",              // <-- THAY LOGO (tỉ lệ 1:1): điền tên file ảnh trên GitHub (vd: "logo.png") hoặc link ảnh ("https://..."). Để trống "" sẽ hiện chữ cái mặc định
-      chuLogoMacDinh: "B",      // <-- Chữ trong ô logo nếu chưa gắn ảnh
+      tenTrang: "Bloxie",         // <-- Tên hiển thị đầu trang
+      anhLogo: "",                // <-- THAY LOGO (1:1): ghi tên file úp trên GitHub (vd: "logo.png") hoặc link ảnh ("https://..."). Để trống "" sẽ hiện chữ bên dưới
+      chuLogoMacDinh: "B",        // <-- Chữ trong ô logo nếu chưa gắn ảnh
 
       // 2. CHỮ TRÊN NÚT LẤY SCRIPT
-      chuNutScript: "Lấy Script", // <-- Có thể đổi thành "Link Script", "Mở Script",...
+      chuNutScript: "Lấy Script", // <-- Có thể đổi thành "Link Script", "Copy Script",...
 
       // 3. DANH SÁCH CÁC MỤC & BANNER SCRIPT
       // =======================================================================
-      // HƯỚNG DẪN SỬA & THÊM MỚI CỰC NHANH:
+      // HƯỚNG DẪN SỬA & THÊM MỚI:
       // - THAY ẢNH BANNER (anhBanner):
-      //     + Cách 1: Úp ảnh lên GitHub cùng chỗ với index.html rồi ghi tên file, vd: "bloxfruit1.jpg"
-      //     + Cách 2: Dán link ảnh online, vd: "https://i.imgur.com/abc.jpg"
-      //     + Để trống "" web sẽ tự tạo banner nền tím kèm tên script.
+      //     + Úp ảnh lên GitHub cùng thư mục với index.html rồi điền tên file (vd: "bf1.jpg")
+      //     + Hoặc dán link ảnh online ("https://...")
+      //     + Để trống "" web sẽ tự tạo banner tím mặc định kèm tên script
       // - THAY LINK SCRIPT (linkScript):
-      //     + Dán link bắt đầu bằng "https://..." -> Bấm nút sẽ MỞ THẲNG LINK ĐÓ.
-      //     + Dán code script (vd: loadstring(...)) -> Bấm nút sẽ TỰ ĐỘNG COPY.
-      // - THÊM BANNER MỚI VÀO 1 MỤC:
-      //     + Thêm dấu phẩy (,) sau dấu } của banner trên, rồi dán thêm khối { tenScript, moTa, anhBanner, linkScript } mới.
-      // - THÊM MỤC GAME MỚI:
-      //     + Tạo thêm 1 khối "Tên Mục Mới": [ ... ] ngay bên dưới -> Thanh thư mục và số đếm sẽ TỰ ĐỘNG hiện mục đó!
+      //     + Dán link ("https://...") -> Bấm nút sẽ MỞ THẲNG LINK
+      //     + Dán code ("loadstring(...)") -> Bấm nút sẽ TỰ ĐỘNG COPY
+      // - THÊM BANNER MỚI VÀO MỤC: thêm dấu phẩy (,) sau dấu } của banner trên rồi dán khối mới.
+      // - THÊM MỤC GAME MỚI: tạo thêm 1 khối "Tên Mục Mới": [ ... ] -> Web tự hiện & tự căn giữa!
       // =======================================================================
       cacMuc: {
 
-        /* ---------- MỤC 1: BLOX FRUIT ---------- */
+        /* ---------- MỤC: BLOX FRUIT ---------- */
         "Blox Fruit": [
           {
             tenScript: "Auto Farm Hub V2",                           // <-- Tên Script dưới ảnh banner
-            moTa: "Hỗ trợ tự động farm mượt cho điện thoại.",        // <-- Ghi chú ngắn (không thích thì để trống "")
-            anhBanner: "",                                           // <-- THAY ẢNH BANNER TẠI ĐÂY (vd: "bf1.jpg" hoặc "https://...")
-            linkScript: "https://link-script-cua-ban.com/blox-fruit" // <-- THAY LINK SCRIPT TẠI ĐÂY
+            anhBanner: "",                                           // <-- THAY ẢNH BANNER (vd: "bf1.jpg" hoặc "https://...")
+            linkScript: "https://link-script-cua-ban.com/blox-fruit" // <-- THAY LINK SCRIPT
           }
-          // >>> Muốn thêm banner thứ 2 cho Blox Fruit: thêm dấu , sau dấu } ở trên rồi dán mẫu bên dưới:
+          // >>> Thêm banner thứ 2 cho Blox Fruit: thêm dấu , sau dấu } ở trên rồi dán:
           // ,{
           //   tenScript: "Tên Script 2",
-          //   moTa: "",
           //   anhBanner: "bf2.jpg",
           //   linkScript: "https://link-script-2.com"
           // }
         ],
 
-        /* ---------- MỤC 2: STEAL AN EGG ---------- */
+        /* ---------- MỤC: STEAL AN EGG ---------- */
         "Steal an Egg": [
           {
             tenScript: "Steal An Egg Auto Collect",                    // <-- Tên Script
-            moTa: "Tự động nhặt trứng và dịch chuyển nhanh.",          // <-- Ghi chú ngắn (để trống "" nếu không cần)
-            anhBanner: "",                                             // <-- THAY ẢNH BANNER TẠI ĐÂY
-            linkScript: "https://link-script-cua-ban.com/steal-an-egg" // <-- THAY LINK SCRIPT TẠI ĐÂY
+            anhBanner: "",                                             // <-- THAY ẢNH BANNER
+            linkScript: "https://link-script-cua-ban.com/steal-an-egg" // <-- THAY LINK SCRIPT
           }
         ],
 
-        /* ---------- MỤC 3: ANIME PIXEL LEGENDS ---------- */
+        /* ---------- MỤC: ANIME PIXEL LEGENDS ---------- */
         "Anime Pixel Legends": [
           {
             tenScript: "Anime Pixel Auto Dungeon",                    // <-- Tên Script
-            moTa: "Tự động đi phó bản và nâng cấp nhanh.",            // <-- Ghi chú ngắn (để trống "" nếu không cần)
-            anhBanner: "",                                            // <-- THAY ẢNH BANNER TẠI ĐÂY
-            linkScript: "https://link-script-cua-ban.com/anime-pixel" // <-- THAY LINK SCRIPT TẠI ĐÂY
+            anhBanner: "",                                            // <-- THAY ẢNH BANNER
+            linkScript: "https://link-script-cua-ban.com/anime-pixel" // <-- THAY LINK SCRIPT
           }
         ]
 
-        /* ---------- MẪU THÊM MỤC MỚI (XÓA DẤU // ĐỂ KÍCH HOẠT) ---------- */
-        // ,"Tên Game Mới": [
+        /* ---------- MẪU THÊM MỤC MỚI (XÓA DẤU // ĐỂ DÙNG) ---------- */
+        // ,"Client Hack": [
         //   {
-        //     tenScript: "Tên Script Game Mới",
-        //     moTa: "Ghi chú ngắn (hoặc để trống)",
-        //     anhBanner: "ten-anh-banner.jpg",
-        //     linkScript: "https://link-script-moi.com"
+        //     tenScript: "Delta X Mobile",
+        //     anhBanner: "delta.jpg",
+        //     linkScript: "https://link-tai-client.com"
         //   }
         // ]
 
@@ -87,19 +80,19 @@
   </script>
 
   <!-- =========================================================================
-       PHẦN 2: GIAO DIỆN CHỦ ĐỀ TÍM VŨ TRỤ (THEO PHONG CÁCH HUB VAULT)
+       PHẦN 2: GIAO DIỆN CHỦ ĐỀ TÍM VŨ TRỤ
        ========================================================================= -->
   <style>
     :root {
       --bg-1: #0d0720;
-      --bg-2: #070414;
-      --panel: rgba(19, 14, 38, 0.78);
-      --card: rgba(17, 13, 34, 0.84);
-      --input-bg: rgba(11, 8, 25, 0.82);
-      --border: rgba(167, 139, 250, 0.22);
-      --border-active: rgba(192, 132, 252, 0.8);
+      --bg-2: #060312;
+      --panel: rgba(20, 14, 42, 0.78);
+      --card: rgba(17, 13, 35, 0.84);
+      --input-bg: rgba(11, 8, 25, 0.85);
+      --border: rgba(167, 139, 250, 0.24);
+      --border-active: rgba(216, 180, 254, 0.88);
       --text: #f5f3ff;
-      --muted: #a29ac0;
+      --muted: #a69ec4;
       --purple-1: #7c3aed;
       --purple-2: #9333ea;
       --purple-3: #a855f7;
@@ -120,14 +113,24 @@
       padding-bottom: 44px;
       background-color: var(--bg-2);
       background-image:
-        radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.24), transparent 45%),
-        radial-gradient(circle at 85% 45%, rgba(168, 85, 247, 0.16), transparent 48%),
-        radial-gradient(circle at 30% 90%, rgba(79, 70, 229, 0.16), transparent 45%),
+        radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.25), transparent 46%),
+        radial-gradient(circle at 86% 48%, rgba(168, 85, 247, 0.16), transparent 48%),
+        radial-gradient(circle at 30% 90%, rgba(79, 70, 229, 0.16), transparent 46%),
         linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
       background-attachment: fixed;
     }
 
-    /* Lớp hiệu ứng sao băng phủ mượt không cản chạm */
+    /* Nền sao lấp lánh phía sau nội dung */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Lớp mưa sao băng bay mượt phủ nhẹ trên web */
     #meteorCanvas {
       position: fixed;
       inset: 0;
@@ -143,41 +146,41 @@
       width: 100%;
       max-width: 470px;
       margin: 0 auto;
-      padding: 14px 14px 28px;
+      padding: 16px 14px 28px;
     }
 
-    /* Khung đầu trang giống bản cũ: Logo + Bloxie + Thanh tìm kiếm + Nút bật/tắt Sao băng */
+    /* Khung đầu trang: Logo + Bloxie to rõ + Thanh tìm kiếm toàn hàng */
     .top-box {
       background: var(--panel);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 20px;
+      padding: 16px 15px 15px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(4, 2, 14, 0.5);
+      box-shadow: 0 10px 30px rgba(4, 2, 14, 0.52);
     }
 
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 11px;
-      margin-bottom: 12px;
+      gap: 13px;
+      margin-bottom: 14px;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--purple-1), var(--purple-3));
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 24px;
       color: #fff;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1px solid rgba(233, 213, 255, 0.45);
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.55);
+      border: 1px solid rgba(233, 213, 255, 0.5);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.58);
     }
 
     .brand-logo img {
@@ -188,24 +191,30 @@
     }
 
     .brand-name {
-      font-size: 20px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: 0.6px;
       color: #fff;
-      text-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+      text-shadow: 0 0 18px rgba(168, 85, 247, 0.6);
     }
 
-    .control-row {
-      display: flex;
-      gap: 8px;
-      align-items: stretch;
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
     }
 
     .search-input {
-      flex: 1;
-      min-width: 0;
-      padding: 10px 13px;
-      border-radius: 12px;
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 13px;
       background: var(--input-bg);
       border: 1px solid var(--border);
       color: var(--text);
@@ -217,82 +226,57 @@
     .search-input::placeholder { color: var(--muted); }
     .search-input:focus {
       border-color: var(--border-active);
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.34);
     }
 
-    .fx-btn {
-      flex-shrink: 0;
-      padding: 0 12px;
-      border-radius: 12px;
-      background: rgba(34, 24, 62, 0.85);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.2s;
-    }
-
-    .fx-btn.active {
-      border-color: var(--border-active);
-      box-shadow: 0 0 14px rgba(139, 92, 246, 0.32);
-    }
-
-    .fx-btn:active { transform: scale(0.96); }
-
-    /* Thanh thư mục kèm số đếm giống ảnh cũ */
+    /* Các mục căn giữa tự xuống dòng cân đối, không icon */
     .categories {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 16px;
     }
-    .categories::-webkit-scrollbar { display: none; }
 
     .cat-btn {
-      flex-shrink: 0;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 12px;
-      border-radius: 12px;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
       background: var(--panel);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      color: #d7d1eb;
-      font-size: 13px;
-      font-weight: 600;
+      color: #e2dcf5;
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
+      box-shadow: 0 4px 14px rgba(4, 2, 14, 0.35);
     }
 
+    .cat-btn:active { transform: scale(0.96); }
+
     .cat-btn.active {
-      background: rgba(124, 58, 237, 0.28);
+      background: rgba(139, 92, 246, 0.28);
       border-color: var(--border-active);
       color: #fff;
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.38);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.48);
     }
 
     .cat-count {
-      min-width: 20px;
-      height: 20px;
+      min-width: 22px;
+      height: 22px;
       padding: 0 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.11);
-      color: #e9d5ff;
-      font-size: 11px;
-      font-weight: 700;
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-3));
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
       display: inline-grid;
       place-items: center;
-    }
-
-    .cat-btn.active .cat-count {
-      background: rgba(192, 132, 252, 0.35);
-      color: #fff;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
     }
 
     /* Danh sách thẻ Script */
@@ -311,8 +295,8 @@
       box-shadow: 0 8px 26px rgba(4, 2, 14, 0.55);
     }
 
+    /* Banner sạch, không còn nhãn chữ góc trái */
     .card-banner {
-      position: relative;
       width: 100%;
       height: 135px;
       background: #140b2d;
@@ -326,49 +310,22 @@
       display: block;
     }
 
-    .badge-folder {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      background: rgba(10, 6, 24, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      color: #f3e8ff;
-      backdrop-filter: blur(6px);
-    }
-
     .card-body {
-      padding: 13px 14px 14px;
+      padding: 12px 14px 14px;
     }
 
+    /* Chỉ giữ duy nhất tên Script + nút Lấy Script */
     .script-title {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       line-height: 1.3;
       color: #fff;
-      margin-bottom: 5px;
+      margin-bottom: 11px;
     }
 
-    .script-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
-
-    .script-title.no-desc {
-      margin-bottom: 12px;
-    }
-
-    /* Duy nhất 1 nút Link Script toàn chiều ngang (đã xóa nút Xem trước) */
     .btn-script {
       width: 100%;
-      height: 42px;
+      height: 41px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--purple-1), var(--purple-3));
@@ -392,7 +349,7 @@
       font-size: 14px;
     }
 
-    /* Thông báo copy (nếu người dùng dán code thay vì link) */
+    /* Thông báo copy (nếu dán code thay vì link) */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -421,7 +378,8 @@
 </head>
 <body>
 
-  <!-- Canvas vẽ hiệu ứng sao băng mỗi giây -->
+  <!-- 2 lớp Canvas cho bầu trời sao & mưa sao băng thật -->
+  <canvas id="skyCanvas"></canvas>
   <canvas id="meteorCanvas"></canvas>
 
   <div class="app">
@@ -431,13 +389,16 @@
         <div class="brand-logo" id="brandLogo"></div>
         <div class="brand-name" id="brandName"></div>
       </div>
-      <div class="control-row">
-        <input type="text" id="searchInput" class="search-input" placeholder="Tìm script, thư mục..." />
-        <button class="fx-btn active" id="toggleFxBtn">☄️ Sao: Bật</button>
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh script..." />
       </div>
     </header>
 
-    <!-- Thanh chọn thư mục -->
+    <!-- Các mục căn giữa cân đối -->
     <div class="categories" id="categoryBar"></div>
 
     <!-- Danh sách Banner & Link Script -->
@@ -460,7 +421,6 @@
           id: autoId++,
           muc: tenMuc,
           tenScript: item.tenScript || "Chưa đặt tên",
-          moTa: item.moTa || "",
           anhBanner: item.anhBanner || "",
           linkScript: item.linkScript || ""
         });
@@ -469,7 +429,18 @@
 
     let mucDangChon = "Tất cả";
     let tuKhoaTim = "";
-    let batHieuUng = true;
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function taoBannerMacDinh(tieuDe) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270">
@@ -487,18 +458,6 @@
           fill="rgba(255,255,255,0.93)" font-family="sans-serif" font-size="25" font-weight="800" letter-spacing="1.8">${escapeXml(tieuDe.toUpperCase())}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function escapeXml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function hienThongBao(msg) {
@@ -525,7 +484,7 @@
       const bar = document.getElementById("categoryBar");
       const nutTatCa = `
         <button class="cat-btn ${mucDangChon === "Tất cả" ? "active" : ""}" onclick="chonMuc('__ALL__')">
-          <span>❖ Tất cả</span>
+          <span>Tất Cả</span>
           <span class="cat-count">${tatCaItem.length}</span>
         </button>
       `;
@@ -534,7 +493,7 @@
         const soLuong = CAI_DAT.cacMuc[tenMuc].length;
         return `
           <button class="cat-btn ${mucDangChon === tenMuc ? "active" : ""}" onclick="chonMuc(${idx})">
-            <span>📁 ${escapeHtml(tenMuc)}</span>
+            <span>${escapeHtml(tenMuc)}</span>
             <span class="cat-count">${soLuong}</span>
           </button>
         `;
@@ -557,7 +516,6 @@
         const dungMuc = mucDangChon === "Tất cả" || item.muc === mucDangChon;
         const dungTuKhoa = !q ||
           item.tenScript.toLowerCase().includes(q) ||
-          item.moTa.toLowerCase().includes(q) ||
           item.muc.toLowerCase().includes(q);
         return dungMuc && dungTuKhoa;
       });
@@ -570,17 +528,14 @@
       khung.innerHTML = ketQua.map(item => {
         const bannerMacDinh = taoBannerMacDinh(item.tenScript);
         const anh = (item.anhBanner && item.anhBanner.trim() !== "") ? item.anhBanner : bannerMacDinh;
-        const coMoTa = item.moTa && item.moTa.trim() !== "";
 
         return `
           <article class="card">
             <div class="card-banner">
               <img src="${anh}" alt="${escapeHtml(item.tenScript)}" loading="lazy" onerror="this.onerror=null;this.src='${bannerMacDinh}'" />
-              <span class="badge-folder">${escapeHtml(item.muc)}</span>
             </div>
             <div class="card-body">
-              <div class="script-title ${coMoTa ? "" : "no-desc"}">${escapeHtml(item.tenScript)}</div>
-              ${coMoTa ? `<p class="script-desc">${escapeHtml(item.moTa)}</p>` : ""}
+              <div class="script-title">${escapeHtml(item.tenScript)}</div>
               <button class="btn-script" onclick="moLinkScript(${item.id})">${escapeHtml(CAI_DAT.chuNutScript)}</button>
             </div>
           </article>
@@ -593,7 +548,6 @@
       if (!item || !item.linkScript) return;
       const val = item.linkScript.trim();
 
-      // Nếu là link web -> mở thẳng link; nếu là code -> tự copy
       if (/^https?:\/\//i.test(val)) {
         window.open(val, "_blank", "noopener");
         return;
@@ -620,197 +574,251 @@
       veDanhSach();
     });
 
-    document.getElementById("toggleFxBtn").addEventListener("click", (e) => {
-      batHieuUng = !batHieuUng;
-      const btn = e.currentTarget;
-      btn.textContent = batHieuUng ? "☄️ Sao: Bật" : "☄️ Sao: Tắt";
-      btn.classList.toggle("active", batHieuUng);
-    });
-
     veDauTrang();
     veDanhMuc();
     veDanhSach();
   </script>
 
   <!-- =========================================================================
-       PHẦN 4 (CUỐI CÙNG): HIỆU ỨNG SAO BĂNG BAY QUA MỖI GIÂY CỰC ĐẸP
+       PHẦN 4 (CUỐI CÙNG): HIỆU ỨNG MƯA SAO RƠI & SAO BĂNG ĐA TẦNG NHƯ THẬT
        ========================================================================= -->
   <script>
-    (function hieuUngSaoBangMoiGiay() {
-      const canvas = document.getElementById("meteorCanvas");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
+    (function hieuUngMuaSaoRoiNhuThat() {
+      const skyCanvas = document.getElementById("skyCanvas");
+      const skyCtx = skyCanvas.getContext("2d");
+      const meteorCanvas = document.getElementById("meteorCanvas");
+      const ctx = meteorCanvas.getContext("2d");
 
+      let w = 0, h = 0;
       const bgStars = [];
+      const driftStars = [];
       const meteors = [];
-      const sparkles = [];
-      let lastMeteorTime = 0;
+      const embers = [];
+      let nextSpawn = 0;
+
+      // Màu sắc tự nhiên của bầu trời sao đêm ánh tím ngân hà
+      const realStarColors = [
+        "255, 255, 255", // Trắng tinh
+        "226, 232, 255", // Trắng xanh sao băng thật
+        "233, 213, 255", // Tím phấn
+        "196, 181, 253", // Tím ngân hà
+        "254, 243, 224"  // Trắng ấm tự nhiên
+      ];
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         w = window.innerWidth;
         h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+
+        skyCanvas.width = w * dpr;
+        skyCanvas.height = h * dpr;
+        skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        meteorCanvas.width = w * dpr;
+        meteorCanvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Nền sao nhỏ lấp lánh nhẹ
+        // 1. Tạo bầu trời sao nền đa tầng (nhấp nháy tự nhiên)
         bgStars.length = 0;
-        const total = Math.min(55, Math.max(30, Math.floor(w / 9)));
-        for (let i = 0; i < total; i++) {
+        const skyCount = Math.min(125, Math.max(75, Math.floor((w * h) / 4200)));
+        for (let i = 0; i < skyCount; i++) {
           bgStars.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 0.6 + Math.random() * 1.4,
-            speed: 0.0018 + Math.random() * 0.0028,
-            phase: Math.random() * Math.PI * 2
+            r: Math.random() < 0.8 ? (0.5 + Math.random() * 1.0) : (1.2 + Math.random() * 0.9),
+            baseAlpha: 0.2 + Math.random() * 0.5,
+            speed: 0.0012 + Math.random() * 0.0032,
+            phase: Math.random() * Math.PI * 2,
+            color: realStarColors[Math.floor(Math.random() * realStarColors.length)]
           });
+        }
+
+        // 2. Tạo các hạt sao băng nhỏ rơi chậm lơ lửng tạo chiều sâu
+        driftStars.length = 0;
+        const driftCount = Math.min(48, Math.max(30, Math.floor(w / 10)));
+        for (let i = 0; i < driftCount; i++) {
+          driftStars.push(createDriftStar(true));
         }
       }
 
-      // Tạo 1 sao băng mới (bay mỗi ~1 giây)
-      function taoSaoBang() {
-        const baySangTrai = Math.random() < 0.72; // Chủ yếu xẹt chéo từ phải trên xuống trái dưới
-        const startX = baySangTrai
-          ? (w * 0.25 + Math.random() * w * 0.85)
-          : (Math.random() * w * 0.65);
-        const startY = -20 + Math.random() * (h * 0.42);
-        const angle = baySangTrai
-          ? (Math.PI * 0.73 + (Math.random() - 0.5) * 0.08)
-          : (Math.PI * 0.27 + (Math.random() - 0.5) * 0.08);
+      function createDriftStar(randomY) {
+        const depth = Math.random(); // 0 = xa, 1 = gần
+        return {
+          x: Math.random() * (w + 120),
+          y: randomY ? Math.random() * h : -10 - Math.random() * 50,
+          r: 0.7 + depth * 1.5,
+          vx: -(0.18 + depth * 0.45),
+          vy: 0.4 + depth * 0.95,
+          alpha: 0.25 + depth * 0.65,
+          twinkle: 0.002 + Math.random() * 0.003,
+          phase: Math.random() * Math.PI * 2,
+          color: realStarColors[Math.floor(Math.random() * realStarColors.length)]
+        };
+      }
 
-        // Ngẫu nhiên sắc đuôi tím sáng / trắng ánh xanh ngân hà
-        const palette = Math.random() < 0.7
-          ? { mid: "216, 180, 254", end: "124, 58, 237" }
-          : { mid: "196, 181, 253", end: "99, 102, 241" };
+      // Tạo sao băng rơi đồng hướng tự nhiên (mưa sao băng có tầng xa & tầng gần)
+      function spawnMeteor(isBright) {
+        const depth = isBright ? (0.72 + Math.random() * 0.28) : (0.25 + Math.random() * 0.65);
+        // Hướng rơi chéo tự nhiên từ trên phải xuống dưới trái (~128 độ)
+        const angle = Math.PI * 0.69 + (Math.random() - 0.5) * 0.06;
+
+        // Phân bố điểm xuất phát rộng cả mép trên lẫn mép phải
+        const fromRight = Math.random() < 0.38;
+        const startX = fromRight ? (w + 20) : (w * 0.12 + Math.random() * w * 1.05);
+        const startY = fromRight ? (Math.random() * h * 0.52) : (-20 - Math.random() * 40);
+
+        const colorMid = Math.random() < 0.65 ? "224, 198, 255" : "205, 224, 255";
+        const colorTail = Math.random() < 0.7 ? "139, 92, 246" : "99, 102, 241";
 
         meteors.push({
           x: startX,
           y: startY,
-          len: 95 + Math.random() * 95,
-          speed: 8.5 + Math.random() * 4.5,
+          len: 55 + depth * 135,
+          speed: 5.5 + depth * 9.5,
+          width: 0.8 + depth * 1.7,
           angle,
-          width: 1.8 + Math.random() * 1.3,
-          alpha: 1,
-          fade: 0.013 + Math.random() * 0.005,
-          palette
+          life: 0,
+          maxLife: 45 + Math.random() * 38,
+          maxAlpha: 0.45 + depth * 0.55,
+          depth,
+          colorMid,
+          colorTail
         });
       }
 
-      // Vẽ tia lóe 4 cánh ở đầu sao băng
-      function veTiaSao(x, y, size, rot, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot);
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-        ctx.shadowColor = `rgba(216, 180, 254, ${alpha})`;
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        const inner = size * 0.22;
-        for (let i = 0; i < 4; i++) {
-          const a = (i * Math.PI) / 2;
-          const b = a + Math.PI / 4;
-          if (i === 0) ctx.moveTo(Math.cos(a) * size, Math.sin(a) * size);
-          else ctx.lineTo(Math.cos(a) * size, Math.sin(a) * size);
-          ctx.lineTo(Math.cos(b) * inner, Math.sin(b) * inner);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
       function draw(time) {
+        // --- VẼ LỚP 1: BẦU TRỜI SAO NỀN ---
+        skyCtx.clearRect(0, 0, w, h);
+        for (let i = 0; i < bgStars.length; i++) {
+          const s = bgStars[i];
+          const tw = 0.5 + 0.5 * Math.sin(time * s.speed + s.phase);
+          const a = s.baseAlpha + tw * 0.45;
+          skyCtx.fillStyle = `rgba(${s.color}, ${a.toFixed(2)})`;
+          skyCtx.beginPath();
+          skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+
+        // --- VẼ LỚP 2: SAO RƠI NHẸ & MƯA SAO BĂNG DÀY ĐẸP NHƯ THẬT ---
         ctx.clearRect(0, 0, w, h);
 
-        if (!batHieuUng) {
-          requestAnimationFrame(draw);
-          return;
-        }
-
-        // 1. Vẽ nền sao lấp lánh
-        for (const s of bgStars) {
-          const a = 0.16 + 0.55 * (0.5 + 0.5 * Math.sin(time * s.speed + s.phase));
-          ctx.fillStyle = `rgba(238, 226, 255, ${a.toFixed(2)})`;
+        // Hạt sao sáng rơi lả tả nhẹ nhàng
+        for (let i = 0; i < driftStars.length; i++) {
+          const d = driftStars[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.y > h + 15 || d.x < -15) {
+            driftStars[i] = createDriftStar(false);
+            continue;
+          }
+          const a = d.alpha * (0.55 + 0.45 * Math.sin(time * d.twinkle + d.phase));
+          const grad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 2.6);
+          grad.addColorStop(0, `rgba(${d.color}, ${a.toFixed(2)})`);
+          grad.addColorStop(0.45, `rgba(192, 132, 252, ${(a * 0.4).toFixed(2)})`);
+          grad.addColorStop(1, "rgba(124, 58, 237, 0)");
+          ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.arc(d.x, d.y, d.r * 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // 2. Cứ mỗi ~1 giây (1000ms) phóng 1 sao băng qua màn hình
-        if (time - lastMeteorTime >= 1000) {
-          taoSaoBang();
-          lastMeteorTime = time;
+        // Sinh mưa sao băng dày & ngẫu nhiên như thật (mỗi 0.28s - 0.65s)
+        if (time > nextSpawn) {
+          spawnMeteor(Math.random() < 0.35);
+          // Thỉnh thoảng rơi thành từng chùm 2 sao băng nối tiếp
+          if (Math.random() < 0.42) {
+            spawnMeteor(false);
+          }
+          nextSpawn = time + 280 + Math.random() * 380;
         }
 
-        // 3. Vẽ sao băng & sinh bụi sao theo đuôi
+        // Vẽ từng sao băng: sáng dần khi vào khí quyển -> chói nhất -> mờ dần tự nhiên
         for (let i = meteors.length - 1; i >= 0; i--) {
           const m = meteors[i];
           const vx = Math.cos(m.angle) * m.speed;
           const vy = Math.sin(m.angle) * m.speed;
           m.x += vx;
           m.y += vy;
-          m.alpha -= m.fade;
+          m.life++;
 
-          if (m.alpha > 0.2 && Math.random() < 0.6) {
-            sparkles.push({
-              x: m.x + (Math.random() - 0.5) * 4,
-              y: m.y + (Math.random() - 0.5) * 4,
-              vx: -vx * 0.06 + (Math.random() - 0.5) * 0.45,
-              vy: -vy * 0.06 + 0.28 + Math.random() * 0.35,
-              r: 0.8 + Math.random() * 1.4,
-              alpha: m.alpha * 0.9
-            });
-          }
-
-          if (m.alpha <= 0 || m.y > h + 140 || m.x < -160 || m.x > w + 160) {
+          const progress = m.life / m.maxLife;
+          if (progress >= 1 || m.y > h + 180 || m.x < -180) {
             meteors.splice(i, 1);
             continue;
           }
 
-          const tailX = m.x - Math.cos(m.angle) * m.len;
-          const tailY = m.y - Math.sin(m.angle) * m.len;
+          // Đường cong độ sáng thực tế: tăng nhanh 20% đầu, tan mượt 80% sau
+          const fade = progress < 0.2
+            ? progress / 0.2
+            : Math.pow(1 - (progress - 0.2) / 0.8, 1.35);
+          const alpha = m.maxAlpha * fade;
 
-          // Lớp phát sáng mềm bao quanh đuôi sao băng
-          const glowGrad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-          glowGrad.addColorStop(0, `rgba(${m.palette.mid}, ${m.alpha * 0.45})`);
-          glowGrad.addColorStop(1, `rgba(${m.palette.end}, 0)`);
-          ctx.strokeStyle = glowGrad;
-          ctx.lineWidth = m.width * 3.4;
+          // Rải bụi sao mảnh phía sau sao băng lớn
+          if (m.depth > 0.55 && alpha > 0.3 && Math.random() < 0.55) {
+            embers.push({
+              x: m.x + (Math.random() - 0.5) * 2.5,
+              y: m.y + (Math.random() - 0.5) * 2.5,
+              vx: -vx * 0.04 + (Math.random() - 0.5) * 0.25,
+              vy: -vy * 0.04 + 0.15 + Math.random() * 0.25,
+              r: 0.6 + Math.random() * 1.1,
+              alpha: alpha * 0.75
+            });
+          }
+
+          const currentLen = m.len * Math.min(1, progress * 3.5);
+          const tailX = m.x - Math.cos(m.angle) * currentLen;
+          const tailY = m.y - Math.sin(m.angle) * currentLen;
+
+          // Quầng sáng khí quyển mềm quanh vệt sao băng
+          const aura = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          aura.addColorStop(0, `rgba(${m.colorMid}, ${(alpha * 0.42).toFixed(2)})`);
+          aura.addColorStop(0.5, `rgba(${m.colorTail}, ${(alpha * 0.18).toFixed(2)})`);
+          aura.addColorStop(1, `rgba(${m.colorTail}, 0)`);
+          ctx.strokeStyle = aura;
+          ctx.lineWidth = m.width * 3.6;
           ctx.lineCap = "round";
           ctx.beginPath();
           ctx.moveTo(m.x, m.y);
           ctx.lineTo(tailX, tailY);
           ctx.stroke();
 
-          // Lõi sao băng sắc nét
-          const coreGrad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-          coreGrad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
-          coreGrad.addColorStop(0.3, `rgba(${m.palette.mid}, ${m.alpha * 0.9})`);
-          coreGrad.addColorStop(1, `rgba(${m.palette.end}, 0)`);
-          ctx.strokeStyle = coreGrad;
+          // Lõi sao băng sắc mảnh, đầu nóng trắng sáng
+          const core = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          core.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(2)})`);
+          core.addColorStop(0.22, `rgba(${m.colorMid}, ${(alpha * 0.9).toFixed(2)})`);
+          core.addColorStop(1, `rgba(${m.colorTail}, 0)`);
+          ctx.strokeStyle = core;
           ctx.lineWidth = m.width;
           ctx.beginPath();
           ctx.moveTo(m.x, m.y);
           ctx.lineTo(tailX, tailY);
           ctx.stroke();
 
-          // Đầu sao băng lóe sáng
-          veTiaSao(m.x, m.y, 7, time * 0.004, m.alpha);
+          // Điểm sáng rực ở đầu sao băng (không dùng tia vẽ cứng để nhìn như thật)
+          const headR = m.width * 4.2;
+          const headGlow = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, headR);
+          headGlow.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(2)})`);
+          headGlow.addColorStop(0.35, `rgba(${m.colorMid}, ${(alpha * 0.55).toFixed(2)})`);
+          headGlow.addColorStop(1, "rgba(168, 85, 247, 0)");
+          ctx.fillStyle = headGlow;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, headR, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        // 4. Vẽ hạt bụi sao lấp lánh tan dần
-        for (let i = sparkles.length - 1; i >= 0; i--) {
-          const p = sparkles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= 0.024;
-          if (p.alpha <= 0) {
-            sparkles.splice(i, 1);
+        // Bụi tàn sao băng mờ dần trên không trung
+        for (let i = embers.length - 1; i >= 0; i--) {
+          const e = embers[i];
+          e.x += e.vx;
+          e.y += e.vy;
+          e.alpha -= 0.028;
+          if (e.alpha <= 0) {
+            embers.splice(i, 1);
             continue;
           }
-          ctx.fillStyle = `rgba(233, 213, 255, ${p.alpha.toFixed(2)})`;
+          ctx.fillStyle = `rgba(235, 222, 255, ${e.alpha.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -819,7 +827,10 @@
 
       window.addEventListener("resize", resize);
       resize();
-      taoSaoBang(); // Bắn ngay 1 sao băng khi vừa mở web
+      // Tạo sẵn 3 sao băng khi vừa mở trang để thấy hiệu ứng ngay
+      spawnMeteor(true);
+      setTimeout(() => spawnMeteor(false), 180);
+      setTimeout(() => spawnMeteor(true), 380);
       requestAnimationFrame(draw);
     })();
   </script>
