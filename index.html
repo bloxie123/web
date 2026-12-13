@@ -1,8 +1,9 @@
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Bloxie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -137,16 +138,24 @@
     }
 
     body {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Nền gradient vũ trụ cố định riêng biệt (tránh giật/kéo giãn trên iOS Safari) */
+    #bgLayer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--bg-deep);
       background-image:
         radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.28), transparent 46%),
         radial-gradient(circle at 86% 32%, rgba(236, 72, 153, 0.15), transparent 45%),
         radial-gradient(circle at 26% 84%, rgba(99, 102, 241, 0.22), transparent 48%),
         linear-gradient(180deg, var(--bg-mid) 0%, #09041b 52%, var(--bg-deep) 100%);
-      background-attachment: fixed;
-      padding-bottom: 84px;
     }
 
-    /* Lớp Canvas 1: Bầu trời sao & tinh vân tím phía sau */
+    /* Lớp Canvas 1: Bầu trời sao nền phía sau */
     #skyCanvas {
       position: fixed;
       inset: 0;
@@ -156,19 +165,19 @@
       pointer-events: none;
     }
 
-    /* Lớp Canvas 2: Mưa sao băng mượt phủ phía trước */
+    /* Lớp Canvas 2: Mưa sao băng mượt (nằm dưới .app & dropdown để không che gợi ý tìm kiếm) */
     #meteorCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 20;
+      z-index: 3;
       pointer-events: none;
     }
 
     .app {
       position: relative;
-      z-index: 5;
+      z-index: 10;
       width: 100%;
       max-width: 460px;
       margin: 0 auto;
@@ -208,7 +217,7 @@
     /* ---------- KHUNG ĐẦU TRANG: LOGO + BLOXIE + DISCORD/TIKTOK + TÌM KIẾM ---------- */
     .top-box {
       position: relative;
-      z-index: 50;
+      z-index: 60;
       overflow: visible;
       border-radius: 24px;
       padding: 16px;
@@ -341,7 +350,7 @@
     /* ---------- THANH TÌM KIẾM & DROPDOWN GỢI Ý NGAY BÊN DƯỚI ---------- */
     .search-wrap {
       position: relative;
-      z-index: 60;
+      z-index: 70;
     }
 
     .search-icon {
@@ -419,19 +428,19 @@
       top: calc(100% + 8px);
       left: 0;
       right: 0;
-      z-index: 120;
+      z-index: 150;
       max-height: 230px;
       overflow-y: auto;
       overscroll-behavior: contain;
       border-radius: 18px;
       padding: 6px;
-      background: rgba(18, 11, 38, 0.92);
+      background: rgba(18, 11, 38, 0.94);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(233, 213, 255, 0.3);
+      border: 1px solid rgba(233, 213, 255, 0.32);
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.32),
-        0 18px 40px rgba(4, 2, 16, 0.78);
+        0 18px 40px rgba(4, 2, 16, 0.8);
       display: none;
     }
 
@@ -656,10 +665,10 @@
       overflow: hidden;
     }
 
-    /* ---------- NÚT NHẠC NỀN NỔI GÓC DƯỚI BÊN TRÁI ---------- */
+    /* ---------- NÚT NHẠC NỀN NỔI GÓC DƯỚI BÊN TRÁI (HỖ TRỢ SAFE-AREA iOS) ---------- */
     .music-pill {
       position: fixed;
-      bottom: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       left: 14px;
       z-index: 90;
       display: inline-flex;
@@ -716,7 +725,7 @@
     /* ---------- THÔNG BÁO TOAST LIQUID GLASS ---------- */
     .toast {
       position: fixed;
-      bottom: 70px;
+      bottom: calc(70px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       padding: 10px 20px;
@@ -729,7 +738,7 @@
       transition: opacity 0.25s, transform 0.25s;
       z-index: 200;
       white-space: nowrap;
-      background: rgba(28, 16, 56, 0.84);
+      background: rgba(28, 16, 56, 0.86);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.3);
@@ -745,6 +754,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Lớp nền gradient cố định (mượt tuyệt đối trên iOS Safari) -->
+  <div id="bgLayer" aria-hidden="true"></div>
 
   <!-- 2 lớp Canvas: Bầu trời sao nền & Mưa sao băng -->
   <canvas id="skyCanvas"></canvas>
@@ -808,7 +820,7 @@
        ========================================================================= -->
   <script>
     (function khoiTaoWeb() {
-      // Logo SVG 1:1 vũ trụ tím thiết kế riêng cho Bloxie (chữ B phát sáng + quỹ đạo + sao 4 cánh)
+      // Logo SVG 1:1 vũ trụ tím thiết kế riêng cho Bloxie (dùng làm mặc định hoặc fallback khi ảnh lỗi)
       const BLOXIE_LOGO_SVG = `
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bloxie Logo">
           <defs>
@@ -907,12 +919,27 @@
       const searchDropdown = document.getElementById("searchDropdown");
       const searchWrap = document.getElementById("searchWrap");
 
+      // Chuẩn hóa không dấu dùng cho tìm kiếm
       function chuanHoa(str) {
         return String(str || "")
           .trim()
           .toLowerCase()
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d");
+      }
+
+      // Chuyển 1 ký tự NFC sang không dấu giữ nguyên độ dài 1-1 để highlight không bị lệch index
+      function boDauGiuIndex(str) {
+        return String(str || "")
+          .normalize("NFC")
+          .toLowerCase()
+          .replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, "a")
+          .replace(/[èéẹẻẽêềếệểễ]/g, "e")
+          .replace(/[ìíịỉĩ]/g, "i")
+          .replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, "o")
+          .replace(/[ùúụủũưừứựửữ]/g, "u")
+          .replace(/[ỳýỵỷỹ]/g, "y")
           .replace(/đ/g, "d");
       }
 
@@ -933,8 +960,8 @@
         window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
       }
 
-      // Copy code bằng execCommand để chạy mượt cả trên iOS & trong iFrame
-      function copyCode(text) {
+      // Copy dự phòng bằng textarea + execCommand("copy")
+      function fallbackCopy(text) {
         try {
           const ta = document.createElement("textarea");
           ta.value = text;
@@ -953,6 +980,17 @@
         }
       }
 
+      // Ưu tiên navigator.clipboard.writeText khi có ngữ cảnh bảo mật, tự dự phòng sang execCommand
+      function copyCode(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => hienThongBao("Đã copy Script!"))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
       // Hành vi nút Lấy Script: "none"/rỗng -> toast; http(s) -> mở tab mới; code -> copy
       function xuLyLayScript(linkScript) {
         const giaTri = String(linkScript || "").trim();
@@ -960,7 +998,7 @@
           return hienThongBao("Chưa gắn link script!");
         }
         if (/^https?:\/\//i.test(giaTri)) {
-          window.open(giaTri, "_blank", "noopener");
+          window.open(giaTri, "_blank", "noopener,noreferrer");
         } else {
           copyCode(giaTri);
         }
@@ -1075,15 +1113,19 @@
         return [...dauTen, ...dauTu, ...chuaChuoi];
       }
 
+      // Highlight chuẩn NFC, không dùng trim() làm lệch vị trí ký tự
       function highlightTen(tenGoc, tuKhoa) {
-        const q = chuanHoa(tuKhoa);
-        if (!q) return escapeHtml(tenGoc);
-        const tenNorm = chuanHoa(tenGoc);
-        const idx = tenNorm.indexOf(q);
-        if (idx === -1) return escapeHtml(tenGoc);
-        const truoc = tenGoc.slice(0, idx);
-        const khop = tenGoc.slice(idx, idx + q.length);
-        const sau = tenGoc.slice(idx + q.length);
+        const tenNFC = String(tenGoc || "").normalize("NFC");
+        const qNorm = boDauGiuIndex(String(tuKhoa || "").trim());
+        if (!qNorm) return escapeHtml(tenNFC);
+
+        const tenNorm = boDauGiuIndex(tenNFC);
+        const idx = tenNorm.indexOf(qNorm);
+        if (idx === -1) return escapeHtml(tenNFC);
+
+        const truoc = tenNFC.slice(0, idx);
+        const khop = tenNFC.slice(idx, idx + qNorm.length);
+        const sau = tenNFC.slice(idx + qNorm.length);
         return `${escapeHtml(truoc)}<mark>${escapeHtml(khop)}</mark>${escapeHtml(sau)}`;
       }
 
@@ -1212,13 +1254,16 @@
         searchInput.focus();
       });
 
-      document.addEventListener("click", (e) => {
+      // Đóng dropdown mượt trên cả iOS (pointerdown) và máy tính (click)
+      function dongDropdownNeuChamNgoai(e) {
         if (!searchWrap.contains(e.target)) {
           searchDropdown.classList.remove("open");
         }
-      });
+      }
+      document.addEventListener("pointerdown", dongDropdownNeuChamNgoai);
+      document.addEventListener("click", dongDropdownNeuChamNgoai);
 
-      /* ---------------- HỆ THỐNG NHẠC NỀN TỰ PHÁT & NÚT BẬT/TẮT ---------------- */
+      /* ---------------- HỆ THỐNG NHẠC NỀN TỰ PHÁT & ĐỒNG BỘ iOS ---------------- */
       const bgMusic = document.getElementById("bgMusic");
       const musicBtn = document.getElementById("musicBtn");
       const musicText = document.getElementById("musicText");
@@ -1240,14 +1285,20 @@
         }
       }
 
+      // Đồng bộ giao diện nút trực tiếp theo sự kiện thật của thẻ <audio>
+      bgMusic.addEventListener("play", () => {
+        capNhatTrangThaiNhac(true);
+        goBoSuKienTuDong();
+      });
+      bgMusic.addEventListener("pause", () => {
+        capNhatTrangThaiNhac(false);
+      });
+
       function thuPhatNhac() {
         if (userMuted || !bgMusic.src) return;
         const p = bgMusic.play();
         if (p !== undefined) {
-          p.then(() => {
-            capNhatTrangThaiNhac(true);
-            goBoSuKienTuDong();
-          }).catch(() => {
+          p.catch(() => {
             capNhatTrangThaiNhac(false);
           });
         }
@@ -1260,16 +1311,15 @@
       }
 
       function goBoSuKienTuDong() {
-        window.removeEventListener("touchstart", kichHoatKhiChamDauTien);
+        window.removeEventListener("touchend", kichHoatKhiChamDauTien);
         window.removeEventListener("pointerdown", kichHoatKhiChamDauTien);
         window.removeEventListener("click", kichHoatKhiChamDauTien);
-        window.removeEventListener("scroll", kichHoatKhiChamDauTien);
       }
 
-      window.addEventListener("touchstart", kichHoatKhiChamDauTien, { passive: true });
+      // iOS Safari chấp nhận tốt hơn với touchend & click
+      window.addEventListener("touchend", kichHoatKhiChamDauTien, { passive: true });
       window.addEventListener("pointerdown", kichHoatKhiChamDauTien, { passive: true });
       window.addEventListener("click", kichHoatKhiChamDauTien, { passive: true });
-      window.addEventListener("scroll", kichHoatKhiChamDauTien, { passive: true });
 
       musicBtn.addEventListener("click", () => {
         if (!bgMusic.src) return hienThongBao("Chưa gắn link nhạc!");
@@ -1279,7 +1329,6 @@
         } else {
           userMuted = true;
           bgMusic.pause();
-          capNhatTrangThaiNhac(false);
           goBoSuKienTuDong();
         }
       });
@@ -1292,10 +1341,10 @@
   </script>
 
   <!-- =========================================================================
-       PHẦN 4 (CUỐI CÙNG): HIỆU ỨNG BẦU TRỜI SAO & MƯA SAO BĂNG MƯỢT 60FPS
+       PHẦN 4 (CUỐI CÙNG): HIỆU ỨNG BẦU TRỜI SAO & MƯA SAO BĂNG MƯỢT (DELTA-TIME)
        ========================================================================= -->
   <script>
-    window.addEventListener("load", function khoiChayHieuUngSaoBang() {
+    (function khoiChayHieuUngSaoBang() {
       const skyCanvas = document.getElementById("skyCanvas");
       const skyCtx = skyCanvas.getContext("2d");
       const meteorCanvas = document.getElementById("meteorCanvas");
@@ -1311,6 +1360,7 @@
       const sparks = [];
       let nextSpawnAt = 0;
       let lastZone = -1;
+      let lastTime = 0;
 
       const starColors = [
         "255, 255, 255",
@@ -1319,6 +1369,23 @@
         "245, 208, 254",
         "196, 181, 253"
       ];
+
+      // Tạo mảng sao nền 1 lần duy nhất theo tọa độ tương đối (0..1) -> không nhảy sao khi thanh địa chỉ ẩn/hiện
+      function taoSaoNen() {
+        const count = 100;
+        for (let i = 0; i < count; i++) {
+          const depth = Math.random();
+          bgStars.push({
+            rx: Math.random(),
+            ry: Math.random(),
+            r: 0.45 + depth * 1.25,
+            baseA: 0.16 + depth * 0.48,
+            speed: 0.001 + Math.random() * 0.0028,
+            phase: Math.random() * Math.PI * 2,
+            color: starColors[Math.floor(Math.random() * starColors.length)]
+          });
+        }
+      }
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1332,21 +1399,6 @@
         meteorCanvas.width = w * dpr;
         meteorCanvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        bgStars.length = 0;
-        const count = Math.min(125, Math.max(75, Math.floor((w * h) / 4400)));
-        for (let i = 0; i < count; i++) {
-          const depth = Math.random();
-          bgStars.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 0.45 + depth * 1.25,
-            baseA: 0.16 + depth * 0.48,
-            speed: 0.001 + Math.random() * 0.0028,
-            phase: Math.random() * Math.PI * 2,
-            color: starColors[Math.floor(Math.random() * starColors.length)]
-          });
-        }
       }
 
       // Chia 4 vùng xuất phát rải đều để sao băng không phủ rối màn hình
@@ -1388,7 +1440,12 @@
       }
 
       function animate(time) {
-        // 1. Vẽ bầu trời sao nền lấp lánh nhiều tầng
+        // Chuẩn hóa delta-time theo 60fps (chống chạy gấp đôi tốc độ trên màn hình 120Hz)
+        if (!lastTime) lastTime = time;
+        const dt = Math.min((time - lastTime) / 16.6667, 2.5);
+        lastTime = time;
+
+        // 1. Vẽ bầu trời sao nền lấp lánh
         skyCtx.clearRect(0, 0, w, h);
         for (let i = 0; i < bgStars.length; i++) {
           const s = bgStars[i];
@@ -1396,7 +1453,7 @@
           const a = s.baseA + tw * 0.42;
           skyCtx.fillStyle = `rgba(${s.color}, ${a.toFixed(2)})`;
           skyCtx.beginPath();
-          skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          skyCtx.arc(s.rx * w, s.ry * h, s.r, 0, Math.PI * 2);
           skyCtx.fill();
         }
 
@@ -1412,9 +1469,9 @@
           const m = meteors[i];
           const vx = Math.cos(m.angle) * m.speed;
           const vy = Math.sin(m.angle) * m.speed;
-          m.x += vx;
-          m.y += vy;
-          m.life++;
+          m.x += vx * dt;
+          m.y += vy * dt;
+          m.life += dt;
 
           const progress = m.life / m.maxLife;
           if (progress >= 1 || m.y > h + 140 || m.x < -140) {
@@ -1427,7 +1484,7 @@
             : Math.pow(1 - (progress - 0.18) / 0.82, 1.45);
           const alpha = m.maxAlpha * fade;
 
-          if (alpha > 0.32 && Math.random() < 0.35 && sparks.length < 36) {
+          if (alpha > 0.32 && Math.random() < 0.35 * dt && sparks.length < 36) {
             sparks.push({
               x: m.x + (Math.random() - 0.5) * 2,
               y: m.y + (Math.random() - 0.5) * 2,
@@ -1479,12 +1536,12 @@
           ctx.fill();
         }
 
-        // 3. Bụi sao tan mượt
+        // 3. Bụi sao tan mượt theo delta-time
         for (let i = sparks.length - 1; i >= 0; i--) {
           const p = sparks[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= 0.036;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.alpha -= 0.036 * dt;
           if (p.alpha <= 0) {
             sparks.splice(i, 1);
             continue;
@@ -1498,12 +1555,13 @@
         requestAnimationFrame(animate);
       }
 
-      window.addEventListener("resize", resize);
+      taoSaoNen();
       resize();
+      window.addEventListener("resize", resize);
       taoSaoBang();
       setTimeout(taoSaoBang, 220);
       requestAnimationFrame(animate);
-    });
+    })();
   </script>
 </body>
 </html>
