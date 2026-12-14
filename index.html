@@ -3,73 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Bloxie - Kho Script & APK Roblox</title>
+  <title>Bloxie</title>
 
   <script>
     /* =========================================================================
-       PHẦN 1: CẤU HÌNH WEB (CHỈ CẦN SỬA TRONG KHỐI NÀY, ĐỂ NGAY ĐẦU FILE)
+       PHẦN 1: CẤU HÌNH WEB (CHỈ CẦN SỬA TRONG KHỐI NÀY, RẤT GỌN TRÊN ĐIỆN THOẠI)
        Lưu ý: Giữ nguyên dấu ngoặc kép "" và dấu phẩy , ở cuối mỗi dòng.
        ========================================================================= */
     const CAI_DAT = {
       // 1. TÊN TRANG & LOGO ĐẦU TRANG (1:1)
       tenTrang: "Bloxie",
-      anhLogo: "https://i.ibb.co/dsK46gxx/file-0000000005188209a2364f7c7c19d4ac.png",
+      anhLogo: "https://i.ibb.co/dsK46gxx/file-0000000005188209a2364f7c7c19d4ac.png", // <-- Để trống "" hoặc lỗi ảnh sẽ tự hiện logo SVG 1:1 chữ B nền tím vũ trụ
 
-      // 2. LINK ICON DISCORD & TIKTOK (BÊN PHẢI CHỮ BLOXIE)
-      linkDiscord: "https://discord.gg/DsexwENQS",
-      linkTikTok: "https://tiktok.com/@your_channel",
+      // 2. THƯ MỤC CHỨA ẢNH KHI ÚP LÊN GITHUB
+      // - Để trống "" nếu úp ảnh chung thư mục với file index.html (vd: "bf1.jpg", "delta.png")
+      // - Ghi "images/" nếu bạn úp ảnh vào thư mục riêng tên images
+      thuMucAnhGitHub: "",
 
-      // 3. NHẠC NỀN TỰ PHÁT (KÈM NÚT TẮT/BẬT Ở GÓC DƯỚI BÊN TRÁI)
+      // 3. LINK ICON DISCORD & TIKTOK (HIỆN NGAY BÊN PHẢI CHỮ BLOXIE)
+      linkDiscord: "https://discord.gg/DsexwENQS",    // <-- Thay link mời Discord của bạn
+      linkTikTok: "https://tiktok.com/@your_channel", // <-- Thay link kênh TikTok của bạn
+
+      // 4. NHẠC NỀN TỰ PHÁT (KÈM NÚT TẮT/BẬT NỔI Ở GÓC DƯỚI BÊN TRÁI)
       linkNhac: "https://github.com/bloxie123/nh-c/raw/refs/heads/main/53bf227b1e763417624923e65c9ae073.mp3",
 
-      // 4. CHỮ HIỂN THỊ TRÊN NÚT LẤY SCRIPT
-      chuNutScript: "Lấy Script",
+      // 5. CHỮ HIỂN THỊ TRÊN NÚT BẤM
+      chuNutScript: "Lấy Script", // <-- Nút trên thẻ Script thường
+      chuNutClient: "Tải Ngay",   // <-- Nút trên thẻ Roblox Client Hack (logo nhỏ 1:1)
 
-      // 5. KHO APK ROBLOX (THAY "none" Ở linkTai THÀNH LINK TẢI APK "https://...")
-      khoApk: {
-        tieuDe: "Kho APK Roblox",
-        macDinhMo: true, // Đổi thành false nếu muốn mặc định thu gọn
-        danhSach: [
+      // 6. DANH SÁCH CÁC MỤC GAME & CLIENT
+      // =======================================================================
+      // HƯỚNG DẪN SỬA & THÊM MỚI CỰC NHANH:
+      // - Thẻ Script thường:
+      //     + tenScript : Đổi "none" thành tên script (vd: "Redz Hub").
+      //     + anhBanner : Đổi "none" thành tên file ảnh úp trên GitHub (vd: "bf1.jpg") hoặc link ảnh ("https://...").
+      //     + linkScript: Dán link ("https://...") để mở trang, hoặc dán code ("loadstring(...)") để tự copy.
+      // - Thẻ Roblox Client Hack (dùng logo nhỏ 1:1):
+      //     + kieu      : Giữ "client" (hoặc nằm trong mục "Roblox Client Hack" sẽ tự hiện kiểu logo nhỏ 1:1).
+      //     + tenScript : Đổi "none" thành tên client (vd: "Delta X", "Codex", "Arceus X").
+      //     + phienBan  : Ghi chú ngắn (vd: "Android / iOS", "VNG / Quốc Tế") hoặc để "" nếu không cần.
+      //     + anhLogo   : Đổi "none" thành tên file ảnh 1:1 úp trên GitHub (vd: "delta.png") hoặc link ảnh 1:1 ("https://...").
+      //     + linkScript: Đổi "none" thành link tải ("https://...").
+      // =======================================================================
+      cacMuc: {
+
+        /* ---------- MỤC 1: BLOX FRUIT ---------- */
+        "Blox Fruit": [
           {
-            nhan: "GLOBAL",
-            ten: "Roblox Quốc Tế",
-            moTa: "Bản quốc tế • APK",
-            linkTai: "none", // <-- Dán link tải Roblox Quốc Tế vào đây
-            mau: "global"
+            tenScript: "none",   // <-- Đổi "none" thành tên script
+            anhBanner: "none",   // <-- Đổi "none" thành tên file ảnh GitHub hoặc link ảnh banner
+            linkScript: "none"   // <-- Đổi "none" thành link web hoặc code script
           },
           {
-            nhan: "VNG",
-            ten: "Roblox VNG",
-            moTa: "Bản Việt Nam • APK",
-            linkTai: "none", // <-- Dán link tải Roblox VNG vào đây
-            mau: "vng"
+            tenScript: "teddy hub",
+            anhBanner: "https://i.ibb.co/mV9Y0MkB/Screenshot-20261212-154915-Gallery.jpg",
+            linkScript: "https://vuotnhanh.com/9i9M"
           }
-        ]
-      },
+        ],
 
-      // 6. DANH SÁCH CÁC MỤC GAME & BANNER SCRIPT
-      // - tenScript: Tên hiển thị dưới banner (để "none" nếu chưa có)
-      // - anhBanner: Link ảnh ("https://...") hoặc tên file ảnh trên GitHub (để "none" nếu chưa có)
-      // - linkScript: Dán link ("https://...") để mở trang, hoặc dán code để tự copy
-      cacMuc: {
-        "Blox Fruit": [
-          { tenScript: "none", anhBanner: "none", linkScript: "none" },
-          { tenScript: "teddy hub", anhBanner: "https://i.ibb.co/mV9Y0MkB/Screenshot-20261212-154915-Gallery.jpg", linkScript: "https://vuotnhanh.com/9i9M" }
-        ],
+        /* ---------- MỤC 2: STEAL AN EGG ---------- */
         "Steal an Egg": [
-          { tenScript: "none", anhBanner: "none", linkScript: "none" },
-          { tenScript: "none", anhBanner: "none", linkScript: "none" }
+          {
+            tenScript: "none",
+            anhBanner: "none",
+            linkScript: "none"
+          },
+          {
+            tenScript: "none",
+            anhBanner: "none",
+            linkScript: "none"
+          }
         ],
+
+        /* ---------- MỤC 3: ANIME PIXEL LEGENDS ---------- */
         "Anime Pixel Legends": [
-          { tenScript: "none", anhBanner: "none", linkScript: "none" },
-          { tenScript: "none", anhBanner: "none", linkScript: "none" }
+          {
+            tenScript: "none",
+            anhBanner: "none",
+            linkScript: "none"
+          },
+          {
+            tenScript: "none",
+            anhBanner: "none",
+            linkScript: "none"
+          }
+        ],
+
+        /* ---------- MỤC 4: ROBLOX CLIENT HACK (LOGO NHỎ 1:1) ---------- */
+        "Roblox Client Hack": [
+          {
+            kieu: "client",
+            tenScript: "none",           // <-- Đổi "none" thành tên client (vd: "Delta X")
+            phienBan: "Android / iOS",   // <-- Ghi chú nhỏ dưới tên client (hoặc để "")
+            anhLogo: "none",             // <-- THAY ẢNH LOGO 1:1: tên file trên GitHub (vd: "delta.png") hoặc link ảnh ("https://...")
+            linkScript: "none"           // <-- Dán link tải client ("https://...")
+          },
+          {
+            kieu: "client",
+            tenScript: "none",           // <-- Đổi "none" thành tên client (vd: "Roblox VNG Mod")
+            phienBan: "VNG / Quốc Tế",   // <-- Ghi chú nhỏ dưới tên client (hoặc để "")
+            anhLogo: "none",             // <-- THAY ẢNH LOGO 1:1: tên file trên GitHub (vd: "vng.png") hoặc link ảnh ("https://...")
+            linkScript: "none"           // <-- Dán link tải client ("https://...")
+          }
+          // >>> Mẫu thêm Client mới (bỏ dấu // ở đầu dòng để dùng):
+          // ,{
+          //   kieu: "client",
+          //   tenScript: "Codex Executor",
+          //   phienBan: "Android • APK",
+          //   anhLogo: "codex.png",
+          //   linkScript: "https://link-tai-cua-ban.com"
+          // }
         ]
+
       }
     };
   </script>
 
   <!-- =========================================================================
-       PHẦN 2: CSS GIAO DIỆN iOS LIQUID GLASS + VŨ TRỤ TÍM (TƯƠNG THÍCH MỌI MOBILE)
+       PHẦN 2: CSS GIAO DIỆN iOS LIQUID GLASS VŨ TRỤ TÍM — TỐI ƯU 60FPS MOBILE
        ========================================================================= -->
   <style>
     :root {
@@ -78,12 +129,11 @@
       --bg-deep: #060312;
       --text: #ffffff;
       --muted: rgba(235, 226, 255, 0.68);
-      --glass-bg: rgba(255, 255, 255, 0.075);
+      --glass-bg: rgba(255, 255, 255, 0.08);
       --glass-border: rgba(255, 255, 255, 0.2);
       --glass-shadow:
-        inset 0 1px 1.2px rgba(255, 255, 255, 0.34),
-        inset 0 -1px 1px rgba(192, 132, 252, 0.16),
-        0 12px 30px rgba(4, 2, 16, 0.48);
+        inset 0 1px 1px rgba(255, 255, 255, 0.32),
+        0 10px 26px rgba(4, 2, 16, 0.44);
       --violet: #7c3aed;
       --purple: #a855f7;
       --pink: #ec4899;
@@ -94,7 +144,7 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     html {
@@ -106,17 +156,17 @@
       min-height: 100vh;
       color: var(--text);
       overflow-x: hidden;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.28), transparent 46%),
-        radial-gradient(circle at 86% 32%, rgba(236, 72, 153, 0.16), transparent 45%),
-        radial-gradient(circle at 26% 84%, rgba(99, 102, 241, 0.22), transparent 48%),
+        radial-gradient(circle at 18% 10%, rgba(139, 92, 246, 0.26), transparent 46%),
+        radial-gradient(circle at 86% 30%, rgba(236, 72, 153, 0.15), transparent 45%),
+        radial-gradient(circle at 26% 85%, rgba(99, 102, 241, 0.2), transparent 48%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
       background-repeat: no-repeat;
     }
 
-    /* 1 Canvas duy nhất ở z-index: 0 (sao băng lướt mượt phía sau kính lỏng, giảm tải GPU) */
+    /* Duy nhất 1 Canvas sao nền + mưa sao băng ở z-index: 0 (chống màn hình đen) */
     #spaceCanvas {
       position: fixed;
       top: 0;
@@ -135,13 +185,13 @@
       width: 100%;
       max-width: 460px;
       margin: 0 auto;
-      padding: 16px 14px 28px;
+      padding: 16px 14px 24px;
     }
 
-    /* Hộp báo lỗi cú pháp tiếng Việt nếu người dùng sửa nhầm CAI_DAT */
+    /* Hộp báo lỗi cấu hình tiếng Việt (chỉ hiện nếu sửa sai cú pháp CAI_DAT) */
     .config-error {
-      background: rgba(220, 38, 38, 0.22);
-      border: 1px solid rgba(248, 113, 113, 0.65);
+      background: rgba(220, 38, 38, 0.24);
+      border: 1px solid rgba(248, 113, 113, 0.7);
       color: #fee2e2;
       border-radius: 16px;
       padding: 14px;
@@ -150,12 +200,12 @@
       line-height: 1.5;
     }
 
-    /* Kính lỏng iOS Liquid Glass */
+    /* Hiệu ứng kính lỏng iOS Liquid Glass nhẹ GPU (blur 10px) */
     .liquid-glass {
       position: relative;
       background: var(--glass-bg);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
@@ -168,7 +218,7 @@
       bottom: 0;
       left: 0;
       border-radius: inherit;
-      background: linear-gradient(130deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 26%, rgba(255, 255, 255, 0) 54%);
+      background: linear-gradient(130deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.03) 28%, rgba(255, 255, 255, 0) 56%);
       pointer-events: none;
       z-index: 0;
     }
@@ -178,10 +228,10 @@
       z-index: 1;
     }
 
-    /* ---------- KHUNG 1: ĐẦU TRANG ---------- */
+    /* ---------- KHUNG ĐẦU TRANG ---------- */
     .top-box {
       position: relative;
-      z-index: 50;
+      z-index: 60;
       overflow: visible;
       border-radius: 24px;
       padding: 16px;
@@ -208,12 +258,13 @@
       height: 50px;
       border-radius: 15px;
       background: linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #1e1b4b 100%);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1px solid rgba(233, 213, 255, 0.52);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 0 22px rgba(168, 85, 247, 0.58);
+      border: 1px solid rgba(233, 213, 255, 0.5);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.52);
     }
 
     .brand-logo img,
@@ -229,7 +280,7 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       color: #ffffff;
-      text-shadow: 0 2px 18px rgba(192, 132, 252, 0.72);
+      text-shadow: 0 2px 16px rgba(192, 132, 252, 0.65);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -253,20 +304,7 @@
       color: #ffffff;
       text-decoration: none;
       overflow: hidden;
-      backdrop-filter: blur(16px) saturate(170%);
-      -webkit-backdrop-filter: blur(16px) saturate(170%);
-      transition: transform 0.16s;
-    }
-
-    .social-icon-btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 56%);
-      pointer-events: none;
+      transition: transform 0.15s;
     }
 
     .social-icon-btn svg {
@@ -276,22 +314,27 @@
       z-index: 1;
     }
 
-    .social-icon-btn:active { transform: scale(0.92); }
+    .social-icon-btn:active {
+      transform: scale(0.92);
+    }
 
     .social-icon-btn.discord {
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.85), rgba(99, 102, 241, 0.78));
-      border: 1px solid rgba(199, 210, 254, 0.75);
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55), 0 0 20px rgba(88, 101, 242, 0.62);
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.88), rgba(99, 102, 241, 0.78));
+      border: 1px solid rgba(199, 210, 254, 0.72);
+      box-shadow: 0 4px 14px rgba(88, 101, 242, 0.48);
     }
 
     .social-icon-btn.tiktok {
-      background: linear-gradient(135deg, rgba(24, 14, 42, 0.82), rgba(236, 72, 153, 0.32));
-      border: 1px solid rgba(244, 114, 182, 0.55);
-      box-shadow: inset 0 1px 1.2px rgba(255, 255, 255, 0.36), 0 0 18px rgba(236, 72, 153, 0.36);
+      background: linear-gradient(135deg, rgba(24, 14, 42, 0.82), rgba(236, 72, 153, 0.42));
+      border: 1px solid rgba(244, 114, 182, 0.6);
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.36);
     }
 
     /* ---------- THANH TÌM KIẾM & DROPDOWN ---------- */
-    .search-wrap { position: relative; z-index: 60; }
+    .search-wrap {
+      position: relative;
+      z-index: 70;
+    }
 
     .search-icon {
       position: absolute;
@@ -307,20 +350,22 @@
       width: 100%;
       padding: 12px 40px 12px 42px;
       border-radius: 16px;
-      background: rgba(10, 6, 24, 0.54);
+      background: rgba(10, 6, 24, 0.56);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
       color: #ffffff;
-      font-size: 16px;
+      font-size: 16px; /* Tránh tự zoom trên iOS */
       font-weight: 500;
       outline: none;
+      transition: border-color 0.2s, background 0.2s;
     }
 
-    .search-input::placeholder { color: var(--muted); }
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
     .search-input:focus {
-      background: rgba(16, 9, 36, 0.7);
-      border-color: rgba(233, 213, 255, 0.76);
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.36);
+      background: rgba(16, 9, 36, 0.75);
+      border-color: rgba(233, 213, 255, 0.75);
     }
 
     .clear-btn {
@@ -343,7 +388,9 @@
       z-index: 2;
     }
 
-    .clear-btn.show { display: inline-flex; }
+    .clear-btn.show {
+      display: inline-flex;
+    }
 
     .search-dropdown {
       position: absolute;
@@ -351,50 +398,87 @@
       left: 0;
       right: 0;
       z-index: 120;
-      max-height: 230px;
+      max-height: 240px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       border-radius: 18px;
       padding: 6px;
       background: rgba(18, 11, 38, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(233, 213, 255, 0.32);
-      box-shadow: 0 18px 40px rgba(4, 2, 16, 0.85);
+      box-shadow: 0 16px 36px rgba(4, 2, 16, 0.85);
       display: none;
     }
 
-    .search-dropdown.open { display: block; }
+    .search-dropdown.open {
+      display: block;
+    }
 
     .drop-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 11px;
+      padding: 9px 10px;
       border-radius: 12px;
       cursor: pointer;
     }
 
-    .drop-item:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-    .drop-item:active, .drop-item:hover { background: rgba(168, 85, 247, 0.22); }
+    .drop-item:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
 
-    .drop-info { min-width: 0; flex: 1; }
+    .drop-item:active,
+    .drop-item:hover {
+      background: rgba(168, 85, 247, 0.22);
+    }
+
+    .drop-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drop-mini-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 8, 36, 0.8);
+    }
+
+    .drop-info {
+      min-width: 0;
+      flex: 1;
+    }
+
     .drop-name {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .drop-name mark {
-      background: rgba(192, 132, 252, 0.4);
+      background: rgba(192, 132, 252, 0.42);
       color: #ffffff;
       padding: 0 2px;
       border-radius: 4px;
     }
-    .drop-cat { font-size: 11.5px; color: rgba(216, 180, 254, 0.82); margin-top: 2px; }
+
+    .drop-cat {
+      font-size: 11.5px;
+      color: rgba(216, 180, 254, 0.82);
+      margin-top: 2px;
+    }
 
     .drop-action {
       flex-shrink: 0;
@@ -408,214 +492,91 @@
       cursor: pointer;
     }
 
-    .drop-empty { padding: 16px 12px; text-align: center; font-size: 13.5px; color: var(--muted); }
-
-    /* ---------- KHUNG 2: KHO APK ROBLOX (THU GỌN BẰNG MAX-HEIGHT TƯƠNG THÍCH MỌI iOS) ---------- */
-    .apk-box {
-      border-radius: 24px;
-      padding: 14px;
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-
-    .apk-header {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .apk-header-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-
-    .apk-folder-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.38), rgba(88, 28, 135, 0.5));
-      border: 1px solid rgba(216, 180, 254, 0.4);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      color: #ffffff;
-    }
-
-    .apk-title-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-    .apk-title { font-size: 16.5px; font-weight: 800; color: #ffffff; line-height: 1.2; }
-
-    .apk-count-badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 100%);
-    }
-
-    .apk-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 600;
-      color: rgba(235, 226, 255, 0.85);
-      flex-shrink: 0;
-    }
-
-    .apk-chevron {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.28s ease;
-    }
-
-    .apk-box.collapsed .apk-chevron { transform: rotate(180deg); }
-
-    .apk-collapse {
-      overflow: hidden;
-      max-height: 0;
-      opacity: 0;
-      transition: max-height 0.32s ease, opacity 0.24s ease;
-    }
-
-    .apk-box:not(.collapsed) .apk-collapse {
-      opacity: 1;
-    }
-
-    .apk-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 14px;
-    }
-
-    /* padding-top: 32px tránh badge GLOBAL/VNG đè lên icon Roblox trên màn hình nhỏ */
-    .apk-card {
-      position: relative;
-      border-radius: 18px;
-      padding: 32px 11px 12px;
-      background: rgba(15, 9, 34, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .drop-empty {
+      padding: 16px 12px;
       text-align: center;
-    }
-
-    .apk-tag {
-      position: absolute;
-      top: 9px;
-      right: 9px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .apk-tag.global { background: rgba(99, 102, 241, 0.28); border: 1px solid rgba(165, 180, 252, 0.45); color: #dbeafe; }
-    .apk-tag.vng { background: rgba(236, 72, 153, 0.24); border: 1px solid rgba(249, 168, 212, 0.45); color: #fce7f3; }
-
-    .apk-app-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      margin: 0 0 11px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .apk-app-icon.global { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #7c3aed 100%); box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45); }
-    .apk-app-icon.vng { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 48%, #ec4899 100%); box-shadow: 0 6px 18px rgba(236, 72, 153, 0.42); }
-
-    .apk-card-name { font-size: 14.5px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
-    .apk-card-sub { font-size: 11.5px; color: rgba(216, 198, 255, 0.72); margin-bottom: 13px; }
-
-    .apk-dl-btn {
-      width: 100%;
-      height: 38px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #ffffff;
       font-size: 13.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: transform 0.16s;
+      color: var(--muted);
     }
 
-    .apk-dl-btn:active { transform: scale(0.96); }
-    .apk-dl-btn.global { background: linear-gradient(95deg, #60a5fa 0%, #8b5cf6 100%); box-shadow: 0 5px 16px rgba(99, 102, 241, 0.45); }
-    .apk-dl-btn.vng { background: linear-gradient(95deg, #a855f7 0%, #f472b6 100%); box-shadow: 0 5px 16px rgba(236, 72, 153, 0.42); }
-
-    /* ---------- DANH MỤC GAME (KHÔNG ICON, CĂN GIỮA) ---------- */
+    /* ---------- DANH MỤC GAME CĂN GIỮA CÂN ĐỐI (KHÔNG ICON) ---------- */
     .categories {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 9px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .cat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 7px;
+      padding: 8px 13px;
       border-radius: 999px;
       color: #f3ecff;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.16s;
+      transition: transform 0.15s, border-color 0.2s;
     }
 
-    .cat-pill:active { transform: scale(0.95); }
+    .cat-pill:active {
+      transform: scale(0.95);
+    }
 
     .cat-pill.active {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.48), rgba(236, 72, 153, 0.34));
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.5), rgba(236, 72, 153, 0.34));
       border-color: rgba(244, 114, 182, 0.85);
       color: #ffffff;
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55), 0 0 20px rgba(168, 85, 247, 0.5);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.48);
     }
 
     .cat-count {
-      min-width: 22px;
-      height: 22px;
+      min-width: 21px;
+      height: 21px;
       padding: 0 6px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--purple), var(--pink));
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      display: inline-grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* ---------- THẺ SCRIPT ---------- */
-    .card-list { display: flex; flex-direction: column; gap: 14px; }
+    /* ---------- DANH SÁCH THẺ (SCRIPT THƯỜNG & ROBLOX CLIENT HACK) ---------- */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
 
-    .card { border-radius: 22px; padding: 11px; overflow: hidden; }
+    /* Thẻ Script thường */
+    .card {
+      border-radius: 22px;
+      padding: 11px;
+      overflow: hidden;
+      contain: layout style paint;
+    }
 
     .card-banner {
       width: 100%;
       height: 125px;
       border-radius: 15px;
       overflow: hidden;
-      background: rgba(15, 8, 36, 0.72);
+      background: rgba(15, 8, 36, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .card-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     .script-title {
       text-align: center;
@@ -628,19 +589,116 @@
 
     .btn-link {
       width: 100%;
-      height: 43px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 999px;
       background: linear-gradient(95deg, var(--violet) 0%, var(--purple) 52%, var(--pink) 100%);
       color: #ffffff;
       font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.5), 0 6px 20px rgba(168, 85, 247, 0.45);
-      transition: transform 0.16s;
+      box-shadow: 0 5px 18px rgba(168, 85, 247, 0.42);
+      transition: transform 0.15s;
     }
 
-    .btn-link:active { transform: scale(0.97); }
+    .btn-link:active {
+      transform: scale(0.97);
+    }
+
+    /* Thẻ Roblox Client Hack (Logo nhỏ 1:1 nằm ngang gọn đẹp) */
+    .client-card {
+      border-radius: 20px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+      contain: layout style paint;
+    }
+
+    .client-logo-box {
+      width: 54px;
+      height: 54px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(15, 8, 36, 0.82);
+      border: 1px solid rgba(233, 213, 255, 0.35);
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.34);
+    }
+
+    .client-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .client-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .client-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .client-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .client-btn {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: linear-gradient(95deg, var(--violet) 0%, var(--purple) 52%, var(--pink) 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+      transition: transform 0.15s;
+    }
+
+    .client-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 340px) {
+      .client-card {
+        padding: 10px;
+        gap: 9px;
+      }
+      .client-logo-box {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+      }
+      .client-name {
+        font-size: 14px;
+      }
+      .client-btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+    }
 
     .empty-state {
       text-align: center;
@@ -650,10 +708,10 @@
       border-radius: 20px;
     }
 
-    /* ---------- NÚT NHẠC NỀN NỔI ---------- */
+    /* ---------- NÚT NHẠC NỀN NỔI GÓC DƯỚI BÊN TRÁI ---------- */
     .music-pill {
       position: fixed;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       left: 14px;
       z-index: 90;
       display: inline-flex;
@@ -661,28 +719,10 @@
       gap: 9px;
       padding: 7px 14px 7px 8px;
       border-radius: 999px;
-      background: rgba(24, 14, 52, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(24, 14, 52, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.26);
       color: #ffffff;
       font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(6, 3, 18, 0.6);
-    }
-
-    .music-pill.playing { border-color: rgba(216, 180, 254, 0.7); }
-
-    .music-disc {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--violet), var(--pink));
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-    }
-
-    .music-pill.playing .music-disc { animation: spinDisc 4s linear infinite; }
-    @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotat
+      font-weig
