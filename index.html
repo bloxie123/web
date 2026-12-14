@@ -1,246 +1,108 @@
-```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Bloxie</title>
 
-  <!-- =========================================================================
-       PHẦN 1: CẤU HÌNH WEB (CHỈ CẦN SỬA TRONG KHỐI NÀY — RẤT DỄ SỬA TRÊN ĐIỆN THOẠI)
-       Lưu ý: Giữ nguyên dấu ngoặc kép "" và dấu phẩy , ở cuối mỗi dòng.
-       ========================================================================= -->
   <script>
+    /* =========================================================================
+       PHẦN 1: KHU VỰC CHỈNH SỬA (THAY LOGO, BANNER, LINK SCRIPT NGAY TẠI ĐÂY)
+       ========================================================================= */
     const CAI_DAT = {
-      // 1. TÊN TRANG & THƯ MỤC ẢNH TRÊN GITHUB
-      tenTrang: "Bloxie",
-      // Để "" nếu bạn úp ảnh chung thư mục với file index.html trên GitHub.
-      // Nếu bạn úp ảnh vào thư mục riêng thì ghi tên thư mục có dấu /, ví dụ: "anh/" hoặc "images/"
-      thuMucAnhGitHub: "",
+      // 1. LOGO & TÊN ĐẦU TRANG
+      tenTrang: "Bloxie",         // <-- Tên hiển thị đầu trang
+      anhLogo: "",                // <-- THAY LOGO (1:1): ghi tên file úp trên GitHub (vd: "logo.png") hoặc link ảnh ("https://..."). Để trống "" sẽ hiện chữ bên dưới
+      chuLogoMacDinh: "B",        // <-- Chữ trong ô logo nếu chưa gắn ảnh
 
-      // 2. LOGO ĐẦU TRANG (TỈ LỆ 1:1)
-      // Hỗ trợ: tên file ảnh úp lên GitHub (vd: "logo.png"), link GitHub blob/raw, hoặc link ảnh ngoài.
-      // Để trống "" hoặc "none" sẽ hiện logo SVG chữ B vũ trụ tím 1:1 mặc định.
-      anhLogo: "https://i.ibb.co/dsK46gxx/file-0000000005188209a2364f7c7c19d4ac.png",
+      // 2. CHỮ TRÊN NÚT LẤY SCRIPT
+      chuNutScript: "Lấy Script", // <-- Có thể đổi thành "Link Script", "Copy Script",...
 
-      // 3. LINK ICON DISCORD & TIKTOK (HIỆN BÊN PHẢI CHỮ BLOXIE)
-      linkDiscord: "https://discord.gg/DsexwENQS",
-      linkTikTok: "https://tiktok.com/@your_channel",
-
-      // 4. NHẠC NỀN TỰ PHÁT (KÈM NÚT TẮT/BẬT NỔI Ở GÓC DƯỚI BÊN TRÁI)
-      linkNhac: "https://github.com/bloxie123/nh-c/raw/refs/heads/main/53bf227b1e763417624923e65c9ae073.mp3",
-
-      // 5. CHỮ HIỂN THỊ TRÊN NÚT LẤY SCRIPT
-      chuNutScript: "Lấy Script",
-
-      // 6. DANH SÁCH CÁC MỤC GAME & CLIENT HACK
-      // =======================================================================
-      // HƯỚNG DẪN SỬA & THÊM MỚI CỰC NHANH:
-      // - THAY ẢNH BẰNG FILE ÚP LÊN GITHUB:
-      //     + Úp ảnh (vd: bf1.jpg) lên GitHub rồi điền anhBanner: "bf1.jpg" (hoặc anhLogo11: "delta.png").
-      //     + Hoặc dán trực tiếp link ảnh ngoài ("https://...") / link GitHub blob.
-      //     + Để "none" hoặc "" sẽ tự hiện ảnh nền tím vũ trụ mặc định.
-      // - THAY LINK SCRIPT:
-      //     + Dán link web ("https://...") -> Bấm nút sẽ MỞ THẲNG TRANG ĐÓ.
-      //     + Dán code ("loadstring(...)") -> Bấm nút sẽ TỰ ĐỘNG COPY vào bộ nhớ tạm.
-      // - THÊM BANNER MỚI VÀO MỤC:
-      //     + Thêm dấu phẩy (,) sau dấu } của mục trên, rồi dán khối { tenScript, anhBanner, linkScript } mới.
-      // - THÊM MỤC GAME MỚI:
-      //     + Tạo thêm 1 khối "Tên Game Mới": [ ... ] ngay bên dưới -> Thanh danh mục TỰ ĐỘNG HIỆN & ĐẾM SỐ LƯỢNG!
-      // =======================================================================
+      // 3. DANH SÁCH CÁC MỤC & BANNER SCRIPT
+      // - anhBanner: tên file ảnh trên GitHub (vd: "bf1.jpg") hoặc link ("https://..."). Để trống "" sẽ tự tạo banner tím.
+      // - linkScript: dán link ("https://...") -> mở trang; dán code ("loadstring(...)") -> tự copy.
+      // - Thêm mục mới: tạo thêm 1 khối "Tên Mục Mới": [ ... ] -> web tự hiện & tự căn giữa.
       cacMuc: {
 
-        /* ---------- MỤC 1: BLOX FRUIT ---------- */
+        /* ---------- MỤC: BLOX FRUIT ---------- */
         "Blox Fruit": [
           {
-            tenScript: "teddy hub",
-            anhBanner: "https://i.ibb.co/mV9Y0MkB/Screenshot-20261212-154915-Gallery.jpg",
-            linkScript: "https://vuotnhanh.com/9i9M"
+            tenScript: "Auto Farm Hub V2",
+            anhBanner: "",
+            linkScript: "https://link-script-cua-ban.com/blox-fruit"
           },
           {
-            tenScript: "none",
-            anhBanner: "none",
-            linkScript: "none"
+            tenScript: "Nexil Hub V4", // <-- Mẫu chữ đầu N để bạn test tìm kiếm
+            anhBanner: "",
+            linkScript: "https://link-script-cua-ban.com/nexil-hub"
           }
-          // >>> Mẫu thêm banner mới cho Blox Fruit (bỏ dấu // ở đầu dòng để dùng):
-          // ,{
-          //   tenScript: "Redz Hub Auto Farm",
-          //   anhBanner: "bf1.jpg",
-          //   linkScript: "https://link-script-cua-ban.com"
-          // }
         ],
 
-        /* ---------- MỤC 2: STEAL AN EGG ---------- */
+        /* ---------- MỤC: STEAL AN EGG ---------- */
         "Steal an Egg": [
           {
-            tenScript: "none",
-            anhBanner: "none",
-            linkScript: "none"
+            tenScript: "Steal An Egg Auto Collect",
+            anhBanner: "",
+            linkScript: "https://link-script-cua-ban.com/steal-an-egg"
           },
           {
-            tenScript: "none",
-            anhBanner: "none",
-            linkScript: "none"
+            tenScript: "Nova Egg Collector", // <-- Mẫu chữ đầu N
+            anhBanner: "",
+            linkScript: "https://link-script-cua-ban.com/nova-egg"
           }
         ],
 
-        /* ---------- MỤC 3: ANIME PIXEL LEGENDS ---------- */
+        /* ---------- MỤC: ANIME PIXEL LEGENDS ---------- */
         "Anime Pixel Legends": [
           {
-            tenScript: "none",
-            anhBanner: "none",
-            linkScript: "none"
+            tenScript: "Anime Pixel Auto Dungeon",
+            anhBanner: "",
+            linkScript: "https://link-script-cua-ban.com/anime-pixel"
           },
           {
-            tenScript: "none",
-            anhBanner: "none",
-            linkScript: "none"
-          }
-        ],
-
-        /* ---------- MỤC 4: ROBLOX CLIENT HACK (THẺ NGANG LOGO NHỎ 1:1) ---------- */
-        "Roblox Client Hack": [
-          {
-            kieuThe: "client",         // <-- Giữ "client" để hiển thị thẻ ngang có logo vuông 1:1
-            tenScript: "none",         // <-- Tên Client (vd: "Delta X Mobile")
-            phienBan: "Android • APK", // <-- Nhãn phụ dưới tên Client
-            anhLogo11: "none",         // <-- Thay bằng ảnh 1:1 úp lên GitHub (vd: "delta.png") hoặc link ảnh
-            linkScript: "none"         // <-- Dán link tải Client ("https://...")
-          },
-          {
-            kieuThe: "client",
-            tenScript: "none",
-            phienBan: "Android • APK",
-            anhLogo11: "none",
-            linkScript: "none"
+            tenScript: "Nebula Pixel Farm", // <-- Mẫu chữ đầu N
+            anhBanner: "",
+            linkScript: "https://link-script-cua-ban.com/nebula-pixel"
           }
         ]
 
-        /* ---------- MẪU THÊM MỤC MỚI (BỎ DẤU // ĐỂ KÍCH HOẠT) ---------- */
-        // ,"Tên Game Mới": [
+        /* ---------- MẪU THÊM MỤC MỚI (XÓA DẤU // ĐỂ DÙNG) ---------- */
+        // ,"Client Hack": [
         //   {
-        //     tenScript: "Tên Script Mới",
-        //     anhBanner: "anh1.jpg",
-        //     linkScript: "https://link-script-moi.com"
+        //     tenScript: "Delta X Mobile",
+        //     anhBanner: "delta.jpg",
+        //     linkScript: "https://link-tai-client.com"
         //   }
         // ]
 
       }
     };
-
-    /* =========================================================================
-       XỬ LÝ LINK ẢNH/NHẠC GITHUB & TẢI TRƯỚC ẢNH NGAY TỪ <head> (HIỆN ẢNH LUÔN)
-       ========================================================================= */
-    function chuanHoaLinkGitHub(duongDan, laAnh) {
-      var val = String(duongDan || "").trim();
-      if (!val || val.toLowerCase() === "none") return "";
-
-      // Chuyển link GitHub blob / raw/refs/heads / raw -> raw.githubusercontent.com để tránh redirect lỗi trên mobile
-      if (/^https?:\/\/github\.com\//i.test(val)) {
-        var mBlob = val.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
-        if (mBlob) return "https://raw.githubusercontent.com/" + mBlob[1] + "/" + mBlob[2] + "/" + mBlob[3];
-
-        var mRawRefs = val.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/raw\/refs\/heads\/(.+)$/i);
-        if (mRawRefs) return "https://raw.githubusercontent.com/" + mRawRefs[1] + "/" + mRawRefs[2] + "/" + mRawRefs[3];
-
-        var mRaw = val.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/raw\/(.+)$/i);
-        if (mRaw) return "https://raw.githubusercontent.com/" + mRaw[1] + "/" + mRaw[2] + "/" + mRaw[3];
-      }
-
-      // Giữ nguyên link ngoài hoặc data URI
-      if (/^(https?:\/\/|data:)/i.test(val)) return val;
-
-      // Xử lý tên file úp trực tiếp lên GitHub (vd: "bf1.jpg", "anh 1.png", "images/bf.png")
-      var path = val;
-      if (path.charAt(0) !== "/") {
-        path = path.replace(/^\.\//, "");
-        var thuMuc = laAnh && CAI_DAT && CAI_DAT.thuMucAnhGitHub
-          ? String(CAI_DAT.thuMucAnhGitHub).trim().replace(/^\/+/, "").replace(/\/?$/, "/")
-          : "";
-        if (thuMuc && path.indexOf(thuMuc) !== 0) {
-          path = thuMuc + path;
-        }
-        path = "./" + path;
-      }
-
-      // Mã hóa dấu cách và ký tự tiếng Việt trong tên file
-      try {
-        return encodeURI(decodeURI(path));
-      } catch (e) {
-        return encodeURI(path);
-      }
-    }
-
-    // Tải trước toàn bộ ảnh (logo, banner, logo 1:1) ngay từ mili-giây đầu tiên trong <head>
-    (function taiTruocAnhNgayLapTuc() {
-      try {
-        var dsUrl = [];
-        var daCo = {};
-
-        function themUrl(raw) {
-          var url = chuanHoaLinkGitHub(raw, true);
-          if (url && !daCo[url]) {
-            daCo[url] = true;
-            dsUrl.push(url);
-          }
-        }
-
-        themUrl(CAI_DAT.anhLogo);
-        var cacMuc = CAI_DAT.cacMuc || {};
-        for (var tenMuc in cacMuc) {
-          if (!Object.prototype.hasOwnProperty.call(cacMuc, tenMuc)) continue;
-          var mang = cacMuc[tenMuc];
-          if (!Array.isArray(mang)) continue;
-          for (var i = 0; i < mang.length; i++) {
-            themUrl(mang[i].anhBanner);
-            themUrl(mang[i].anhLogo11);
-          }
-        }
-
-        var head = document.head || document.getElementsByTagName("head")[0];
-        window._preloadedImgs = [];
-
-        for (var j = 0; j < dsUrl.length; j++) {
-          var u = dsUrl[j];
-          // 1. Chèn <link rel="preload" as="image"> vào <head>
-          var link = document.createElement("link");
-          link.rel = "preload";
-          link.as = "image";
-          link.href = u;
-          link.setAttribute("referrerpolicy", "no-referrer");
-          head.appendChild(link);
-
-          // 2. Tạo sẵn Image() ưu tiên cao để trình duyệt giải mã ngay lập tức
-          var img = new Image();
-          img.referrerPolicy = "no-referrer";
-          img.decoding = "sync";
-          try { img.fetchPriority = "high"; } catch (e) {}
-          img.src = u;
-          window._preloadedImgs.push(img);
-        }
-      } catch (e) {}
-    })();
   </script>
 
   <!-- =========================================================================
-       PHẦN 2: CSS GIAO DIỆN iOS LIQUID GLASS VŨ TRỤ TÍM (SIÊU MƯỢT & CHỐNG MÀN HÌNH ĐEN)
+       PHẦN 2: GIAO DIỆN iOS LIQUID GLASS TRONG SUỐT + CHỦ ĐỀ TÍM VŨ TRỤ
        ========================================================================= -->
   <style>
     :root {
-      --bg-top: #110628;
-      --bg-mid: #09041b;
-      --bg-deep: #060312;
-      --text: #ffffff;
-      --muted: rgba(235, 226, 255, 0.68);
-      --glass-bg: rgba(255, 255, 255, 0.075);
-      --glass-border: rgba(255, 255, 255, 0.2);
+      --bg-1: #0e0624;
+      --bg-2: #060312;
+      --text: #f8f5ff;
+      --muted: rgba(226, 217, 255, 0.7);
+      --glass-bg: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(168, 85, 247, 0.06) 48%,
+        rgba(14, 8, 34, 0.28) 100%
+      );
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-border-active: rgba(233, 213, 255, 0.85);
       --glass-shadow:
-        inset 0 1px 1.2px rgba(255, 255, 255, 0.34),
-        inset 0 -1px 1px rgba(192, 132, 252, 0.14),
-        0 10px 26px rgba(4, 2, 16, 0.45);
-      --violet: #7c3aed;
-      --purple: #a855f7;
-      --pink: #ec4899;
+        inset 0 1px 1.2px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 1px rgba(192, 132, 252, 0.16),
+        0 10px 30px rgba(4, 2, 16, 0.45);
+      --purple-1: #7c3aed;
+      --purple-2: #9333ea;
+      --purple-3: #a855f7;
     }
 
     * {
@@ -248,35 +110,32 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
     html {
       min-height: 100%;
-      background-color: var(--bg-deep);
+      background-color: var(--bg-2);
     }
 
     body {
       min-height: 100vh;
       color: var(--text);
       overflow-x: hidden;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-      background-color: var(--bg-deep);
-      /* Đặt nền gradient trực tiếp trên body (không dùng fixed/div nền để tránh màn hình đen trên mobile) */
+      padding-bottom: 44px;
+      background-color: var(--bg-2);
       background-image:
-        radial-gradient(circle at 18% 10%, rgba(139, 92, 246, 0.28), transparent 46%),
-        radial-gradient(circle at 86% 30%, rgba(236, 72, 153, 0.15), transparent 45%),
-        radial-gradient(circle at 24% 84%, rgba(99, 102, 241, 0.2), transparent 48%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-deep) 100%);
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.3), transparent 46%),
+        radial-gradient(circle at 86% 42%, rgba(192, 132, 252, 0.18), transparent 46%),
+        radial-gradient(circle at 28% 88%, rgba(99, 102, 241, 0.2), transparent 48%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
       background-repeat: no-repeat;
     }
 
-    /* 1 Canvas duy nhất ở lớp nền z-index: 0 (dùng top/right/bottom/left tương thích iOS cũ) */
+    /* 1 Canvas duy nhất ở lớp nền: sao băng lướt xuyên sau kính Liquid Glass, không che chữ */
     #spaceCanvas {
       position: fixed;
       top: 0;
-      right: 0;
-      bottom: 0;
       left: 0;
       width: 100%;
       height: 100%;
@@ -286,31 +145,19 @@
 
     .app {
       position: relative;
-      z-index: 5;
+      z-index: 2;
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       margin: 0 auto;
-      padding: 16px 14px 24px;
+      padding: 16px 14px 28px;
     }
 
-    /* Hộp báo lỗi tiếng Việt (chỉ hiện nếu sửa sai cú pháp CAI_DAT) */
-    .config-error {
-      background: rgba(220, 38, 38, 0.25);
-      border: 1px solid rgba(248, 113, 113, 0.72);
-      color: #fee2e2;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-
-    /* Hiệu ứng kính lỏng iOS Liquid Glass nhẹ GPU */
+    /* Hiệu ứng kính lỏng iOS Liquid Glass dùng chung */
     .liquid-glass {
       position: relative;
       background: var(--glass-bg);
-      backdrop-filter: blur(12px) saturate(155%);
-      -webkit-backdrop-filter: blur(12px) saturate(155%);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
@@ -324,8 +171,8 @@
       left: 0;
       border-radius: inherit;
       background: linear-gradient(
-        130deg,
-        rgba(255, 255, 255, 0.22) 0%,
+        125deg,
+        rgba(255, 255, 255, 0.24) 0%,
         rgba(255, 255, 255, 0.04) 26%,
         rgba(255, 255, 255, 0) 55%
       );
@@ -338,156 +185,90 @@
       z-index: 1;
     }
 
-    /* ---------- KHUNG ĐẦU TRANG ---------- */
+    /* Khung đầu trang */
     .top-box {
-      position: relative;
-      z-index: 50;
-      overflow: visible;
-      border-radius: 22px;
-      padding: 15px;
+      border-radius: 24px;
+      padding: 16px 15px 15px;
       margin-bottom: 14px;
     }
 
     .brand-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 13px;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+      gap: 13px;
+      margin-bottom: 14px;
     }
 
     .brand-logo {
       width: 50px;
       height: 50px;
       border-radius: 15px;
-      background: linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #1e1b4b 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(168, 85, 247, 0.85));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 24px;
+      color: #fff;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1px solid rgba(233, 213, 255, 0.52);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 0 20px rgba(168, 85, 247, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.55),
+        0 0 22px rgba(139, 92, 246, 0.55);
     }
 
-    .brand-logo img,
-    .brand-logo svg {
+    .brand-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .brand-title {
+    .brand-name {
       font-size: 26px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #ffffff;
-      text-shadow: 0 2px 16px rgba(192, 132, 252, 0.72);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-shadow: 0 2px 18px rgba(168, 85, 247, 0.65);
     }
 
-    /* 2 nút icon Discord & TikTok kính lỏng */
-    .social-icons {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .social-icon-btn {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      text-decoration: none;
-      overflow: hidden;
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
-      transition: transform 0.15s;
-    }
-
-    .social-icon-btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 56%);
-      pointer-events: none;
-    }
-
-    .social-icon-btn svg {
-      width: 22px;
-      height: 22px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .social-icon-btn:active {
-      transform: scale(0.92);
-    }
-
-    .social-icon-btn.discord {
-      background: linear-gradient(135deg, rgba(88, 101, 242, 0.85), rgba(99, 102, 241, 0.78));
-      border: 1px solid rgba(199, 210, 254, 0.72);
-      box-shadow: inset 0 1px 1.2px rgba(255, 255, 255, 0.5), 0 0 18px rgba(88, 101, 242, 0.55);
-    }
-
-    .social-icon-btn.tiktok {
-      background: linear-gradient(135deg, rgba(24, 14, 42, 0.82), rgba(236, 72, 153, 0.34));
-      border: 1px solid rgba(244, 114, 182, 0.56);
-      box-shadow: inset 0 1px 1.2px rgba(255, 255, 255, 0.38), 0 0 16px rgba(236, 72, 153, 0.38);
-    }
-
-    /* ---------- THANH TÌM KIẾM & DROPDOWN GỢI Ý ---------- */
+    /* Ô tìm kiếm trong suốt kiểu iOS */
     .search-wrap {
       position: relative;
-      z-index: 60;
     }
 
-    .search-icon {
+    .search-wrap svg {
       position: absolute;
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: rgba(235, 226, 255, 0.72);
+      color: var(--muted);
       pointer-events: none;
       z-index: 2;
     }
 
     .search-input {
       width: 100%;
-      padding: 11px 40px 11px 42px;
-      border-radius: 15px;
-      background: rgba(10, 6, 24, 0.54);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      padding: 11px 38px 11px 42px;
+      border-radius: 16px;
+      background: rgba(12, 7, 28, 0.34);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+      color: var(--text);
       font-size: 16px;
-      font-weight: 500;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
     .search-input::placeholder { color: var(--muted); }
     .search-input:focus {
-      background: rgba(16, 9, 36, 0.72);
-      border-color: rgba(233, 213, 255, 0.78);
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.36);
+      background: rgba(18, 10, 42, 0.48);
+      border-color: var(--glass-border-active);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        0 0 18px rgba(168, 85, 247, 0.38);
     }
 
     .clear-btn {
@@ -495,13 +276,13 @@
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: none;
       background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      font-size: 17px;
+      color: #fff;
+      font-size: 16px;
       line-height: 1;
       display: none;
       align-items: center;
@@ -512,72 +293,7 @@
 
     .clear-btn.show { display: inline-flex; }
 
-    .search-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      right: 0;
-      z-index: 120;
-      max-height: 230px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      border-radius: 18px;
-      padding: 6px;
-      background: rgba(18, 11, 38, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(233, 213, 255, 0.32);
-      box-shadow: 0 16px 38px rgba(4, 2, 16, 0.85);
-      display: none;
-    }
-
-    .search-dropdown.open { display: block; }
-
-    .drop-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 11px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .drop-item:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-    .drop-item:active, .drop-item:hover { background: rgba(168, 85, 247, 0.22); }
-
-    .drop-info { min-width: 0; flex: 1; }
-    .drop-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .drop-name mark {
-      background: rgba(192, 132, 252, 0.42);
-      color: #ffffff;
-      padding: 0 2px;
-      border-radius: 4px;
-    }
-    .drop-cat { font-size: 11.5px; color: rgba(216, 180, 254, 0.82); margin-top: 2px; }
-
-    .drop-action {
-      flex-shrink: 0;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: linear-gradient(135deg, var(--violet), var(--pink));
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .drop-empty { padding: 16px 12px; text-align: center; font-size: 13.5px; color: var(--muted); }
-
-    /* ---------- THANH DANH MỤC (CĂN GIỮA, KHÔNG ICON) ---------- */
+    /* Các mục căn giữa tự xuống dòng cân đối, không icon */
     .categories {
       display: flex;
       flex-wrap: wrap;
@@ -586,50 +302,48 @@
       margin-bottom: 16px;
     }
 
-    .cat-pill {
+    .cat-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 999px;
-      color: #f3ecff;
+      color: #ede6ff;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.16s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
       overflow: hidden;
-      transition: transform 0.15s;
     }
 
-    .cat-pill:active { transform: scale(0.95); }
+    .cat-btn:active { transform: scale(0.95); }
 
-    .cat-pill.active {
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.5), rgba(236, 72, 153, 0.34));
-      border-color: rgba(244, 114, 182, 0.85);
-      color: #ffffff;
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55), 0 0 18px rgba(168, 85, 247, 0.5);
+    .cat-btn.active {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.46), rgba(168, 85, 247, 0.28));
+      border-color: var(--glass-border-active);
+      color: #fff;
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+        0 0 20px rgba(168, 85, 247, 0.5);
     }
 
     .cat-count {
-      min-width: 21px;
-      height: 21px;
+      min-width: 22px;
+      height: 22px;
       padding: 0 6px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--violet), var(--purple));
-      color: #ffffff;
-      font-size: 11px;
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-3));
+      color: #fff;
+      font-size: 11.5px;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-grid;
+      place-items: center;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
     }
 
-    .cat-pill.active .cat-count {
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-    }
-
-    /* ---------- DANH SÁCH THẺ SCRIPT & THẺ CLIENT 1:1 ---------- */
-    .card-list {
+    /* Danh sách thẻ Script */
+    .list {
       display: flex;
       flex-direction: column;
       gap: 13px;
@@ -637,11 +351,316 @@
 
     .card {
       border-radius: 20px;
-      padding: 10px;
       overflow: hidden;
-      contain: layout style paint;
+      padding: 10px;
     }
 
-    /* Banner gọn 118px, không chữ đè góc ảnh */
     .card-banner {
- 
+      width: 100%;
+      height: 132px;
+      border-radius: 14px;
+      background: rgba(20, 11, 45, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 11px 4px 2px;
+    }
+
+    .script-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 11px;
+      text-shadow: 0 2px 10px rgba(8, 4, 24, 0.6);
+    }
+
+    .btn-script {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(168, 85, 247, 0.88));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.48),
+        0 6px 20px rgba(139, 92, 246, 0.45);
+      transition: transform 0.16s, filter 0.16s;
+    }
+
+    .btn-script::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .btn-script:active {
+      transform: scale(0.97);
+      filter: brightness(1.08);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      border-radius: 20px;
+    }
+
+    /* Thông báo copy */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(24, 14, 48, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 200;
+      white-space: nowrap;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 6px 22px rgba(139, 92, 246, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas nền vũ trụ + mưa sao băng -->
+  <canvas id="spaceCanvas"></canvas>
+
+  <div class="app">
+    <!-- Khung đầu trang -->
+    <header class="top-box liquid-glass">
+      <div class="brand-row">
+        <div class="brand-logo" id="brandLogo"></div>
+        <div class="brand-name" id="brandName"></div>
+      </div>
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh script (vd: gõ N)..." autocomplete="off" />
+        <button type="button" id="clearBtn" class="clear-btn" aria-label="Xóa tìm kiếm">&times;</button>
+      </div>
+    </header>
+
+    <!-- Các mục căn giữa cân đối -->
+    <div class="categories" id="categoryBar"></div>
+
+    <!-- Danh sách Banner & Link Script -->
+    <main class="list" id="itemList"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- =========================================================================
+       PHẦN 3: XỬ LÝ DANH MỤC, TÌM KIẾM CHỮ CÁI ĐẦU & NÚT LẤY SCRIPT
+       ========================================================================= -->
+  <script>
+    const danhSachMuc = Object.keys(CAI_DAT.cacMuc);
+    const tatCaItem = [];
+
+    let autoId = 0;
+    for (const [tenMuc, mang] of Object.entries(CAI_DAT.cacMuc)) {
+      for (const item of mang) {
+        tatCaItem.push({
+          id: autoId++,
+          muc: tenMuc,
+          tenScript: item.tenScript || "Chưa đặt tên",
+          anhBanner: item.anhBanner || "",
+          linkScript: item.linkScript || ""
+        });
+      }
+    }
+
+    let mucDangChon = "Tất cả";
+    let tuKhoaTim = "";
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+
+    function chuanHoa(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function taoBannerMacDinh(tieuDe) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b1d7a"/>
+            <stop offset="55%" stop-color="#6d28d9"/>
+            <stop offset="100%" stop-color="#170c36"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="270" fill="url(#g)"/>
+        <circle cx="515" cy="52" r="115" fill="rgba(216,180,254,0.13)"/>
+        <circle cx="85" cy="230" r="85" fill="rgba(139,92,246,0.16)"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+          fill="rgba(255,255,255,0.93)" font-family="sans-serif" font-size="25" font-weight="800" letter-spacing="1.8">${escapeXml(tieuDe.toUpperCase())}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function hienThongBao(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function veDauTrang() {
+      document.title = CAI_DAT.tenTrang;
+      document.getElementById("brandName").textContent = CAI_DAT.tenTrang;
+
+      const logoEl = document.getElementById("brandLogo");
+      if (CAI_DAT.anhLogo && CAI_DAT.anhLogo.trim() !== "") {
+        logoEl.innerHTML = `<img src="${CAI_DAT.anhLogo}" alt="Logo" onerror="this.parentElement.textContent='${escapeHtml(CAI_DAT.chuLogoMacDinh)}'" />`;
+      } else {
+        logoEl.textContent = CAI_DAT.chuLogoMacDinh;
+      }
+    }
+
+    function veDanhMuc() {
+      const bar = document.getElementById("categoryBar");
+      const nutTatCa = `
+        <button class="cat-btn liquid-glass ${mucDangChon === "Tất cả" ? "active" : ""}" onclick="chonMuc('__ALL__')">
+          <span>Tất Cả</span>
+          <span class="cat-count">${tatCaItem.length}</span>
+        </button>
+      `;
+
+      const cacNutMuc = danhSachMuc.map((tenMuc, idx) => {
+        const soLuong = CAI_DAT.cacMuc[tenMuc].length;
+        return `
+          <button class="cat-btn liquid-glass ${mucDangChon === tenMuc ? "active" : ""}" onclick="chonMuc(${idx})">
+            <span>${escapeHtml(tenMuc)}</span>
+            <span class="cat-count">${soLuong}</span>
+          </button>
+        `;
+      }).join("");
+
+      bar.innerHTML = nutTatCa + cacNutMuc;
+    }
+
+    function chonMuc(val) {
+      mucDangChon = val === "__ALL__" ? "Tất cả" : danhSachMuc[val];
+      veDanhMuc();
+      veDanhSach();
+    }
+
+    // Logic tìm kiếm:
+    // - Gõ 1 chữ cái (vd: "N"): hiện TẤT CẢ script có chữ cái đầu tiên của tên là "N"
+    // - Gõ từ 2 ký tự trở lên: ưu tiên tên bắt đầu bằng từ khóa -> đầu từng từ -> chứa từ khóa
+    function locScript() {
+      const q = chuanHoa(tuKhoaTim);
+
+      if (!q) {
+        return tatCaItem.filter(item => mucDangChon === "Tất cả" || item.muc === mucDangChon);
+      }
+
+      // Khi nhập từ khóa: tìm trên toàn bộ danh sách script để không sót mục nào
+      if (q.length === 1) {
+        return tatCaItem.filter(item => chuanHoa(item.tenScript).startsWith(q));
+      }
+
+      const dauTen = [];
+      const dauTu = [];
+      const chuaChuoi = [];
+
+      tatCaItem.forEach(item => {
+        const ten = chuanHoa(item.tenScript);
+        if (ten.startsWith(q)) {
+          dauTen.push(item);
+        } else if (ten.split(/\s+/).some(tu => tu.startsWith(q))) {
+          dauTu.push(item);
+        } else if (ten.includes(q)) {
+          chuaChuoi.push(item);
+        }
+      });
+
+      return [...dauTen, ...dauTu, ...chuaChuoi];
+    }
+
+    function veDanhSach() {
+      const khung = document.getElementById("itemList");
+      const ketQua = locScript();
+
+      if (!ketQua.length) {
+        khung.innerHTML = `<div class="empty liquid-glass">Không tìm thấy script nào bắt đầu hoặc khớp với "${escapeHtml(tuKhoaTim.trim())}".</div>`;
+        return;
+      }
+
+      khung.innerHTML = ketQua.map(item => {
+        const bannerMacDinh = taoBannerMacDinh(item.tenScript);
+        const anh = (item.anhBanner && item.anhBanner.trim() !== "") ? item.anhBanner : bannerMacDinh;
+
+        return `
+          <article class="card liquid-glass">
+            <div class="card-banner">
+              <img src="${anh}" alt="${escapeHtml(item.tenScript)}" loading="lazy" onerror="this.onerror=null;this.src='${bannerMacDinh}'" />
+            </div>
+            <div class="card-body">
+              <div class="script-title">${escapeHtml(item.tenScript)}</div>
+              <button class="btn-script" onclick="moLinkScript(${item.id})">${escapeHtml(CAI_DAT.chuNutScript)}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function moLinkScript(id) {
+      const item = tatCaItem.find(x => x.id === id);
+      if (!item || !item.linkScript || item.linkScri
